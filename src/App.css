@@ -19,9 +19,42 @@
 }
 
 @media (max-width: 768px) {
-  .sidebar { display: none; }
   .main-area { margin-left: 0; }
-  .content { padding: 16px 20px; }
+  .content { padding: 20px 16px; }
+  h1 { font-size: 1.6em; }
+  h2 { font-size: 1.3em; }
+  .cmd-grid { grid-template-columns: 1fr; }
+  .feature-grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
+  .cmd-detail-header { flex-direction: column; }
+}
+
+@media (max-width: 480px) {
+  .content { padding: 16px 12px; }
+  h1 { font-size: 1.4em; }
+  .header-title { font-size: 1em; }
+  .cmd-detail-body { padding: 16px; }
+  .cmd-detail-header { padding: 16px; }
+  .cmd-detail-title { font-size: 1.3em; }
+  .spec-table td:first-child { width: auto; white-space: normal; }
+}
+
+.sidebar-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 99;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.sidebar-backdrop.visible {
+  display: block;
+  opacity: 1;
+}
+
+@media (min-width: 769px) {
+  .sidebar-backdrop { display: none !important; }
 }
 
 /* Card component */

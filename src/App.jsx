@@ -1,3 +1,4 @@
+import { useState, useCallback } from 'react';
 import { Routes, Route, Navigate } from 'react-router-dom';
 import Sidebar from './components/Sidebar';
 import Header from './components/Header';
@@ -16,12 +17,17 @@ import Credits from './pages/Credits';
 import './App.css';
 
 export default function App() {
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  const closeMenu = useCallback(() => setMenuOpen(false), []);
+
   return (
     <div className="app-layout">
-      <Sidebar />
+      <div className={`sidebar-backdrop${menuOpen ? ' visible' : ''}`} onClick={closeMenu} />
+      <Sidebar menuOpen={menuOpen} />
       <div className="main-area">
-        <Header />
-        <main className="content">
+        <Header menuOpen={menuOpen} onToggleMenu={() => setMenuOpen(o => !o)} />
+        <main className="content" onClick={closeMenu}>
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/boot-flow" element={<BootFlow />} />

@@ -106,6 +106,15 @@ th, td {
   text-align: left;
 }
 
+.table-wrapper {
+  overflow-x: auto;
+  margin: 16px 0;
+}
+
+.table-wrapper table {
+  margin: 0;
+}
+
 th {
   background: var(--bg-tertiary);
   color: #ffffff;

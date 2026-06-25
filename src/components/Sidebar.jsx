@@ -24,11 +24,11 @@ const sections = [
   ]},
 ];
 
-export default function Sidebar() {
+export default function Sidebar({ menuOpen }) {
   const { t } = useTranslation();
 
   return (
-    <aside className="sidebar">
+    <aside className={`sidebar${menuOpen ? ' sidebar--open' : ''}`}>
       <div className="sidebar-brand">
         <div className="sidebar-logo">🦉</div>
         <div>
