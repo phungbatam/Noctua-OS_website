@@ -162,7 +162,7 @@ export default function Architecture() {
       </div>
 
       <h2>Ring Layout</h2>
-      <table>
+      <div className="table-wrapper"><table>
         <thead><tr><th>Ring</th><th>Description</th><th>Components</th></tr></thead>
         <tbody>
           <tr><td><span className="badge badge-user">Ring 3</span></td><td>Userspace</td><td>init, shell, login, ls, libc, all 24 programs</td></tr>
@@ -171,7 +171,7 @@ export default function Architecture() {
           <tr><td><span className="badge badge-arch">Ring 0</span></td><td>Architecture</td><td>GDT, IDT, ISR/IRQ, port I/O, CPUID, user mode switch</td></tr>
           <tr><td style={{color:'var(--text-muted)'}}>—</td><td>Hardware</td><td>CPU i386, RAM, ATA disk, PIC 8259, PIT 8253, PCI, NIC, PS/2, COM1</td></tr>
         </tbody>
-      </table>
+      </table></div>
 
       <h2>Kernel-to-Userspace Interface</h2>
       <p>

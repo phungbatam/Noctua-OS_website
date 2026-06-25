@@ -17,13 +17,13 @@ export default function Home() {
       </div>
 
       <h2>{t('home.specs')}</h2>
-      <table className="spec-table">
+      <div className="table-wrapper"><table className="spec-table">
         <tbody>
           {specs.map(([k, v]) => (
             <tr key={k}><td>{k}</td><td>{v}</td></tr>
           ))}
         </tbody>
-      </table>
+      </table></div>
 
       <h2>{t('home.features')}</h2>
       <div className="feature-grid">
@@ -36,25 +36,27 @@ export default function Home() {
       </div>
 
       <h2>{t('home.projectStructure')}</h2>
-      <pre><code>{`Noctua-OS/
-├── kernel/                  # Kernel source
-│   ├── boot/                # Multiboot header + entry
-│   ├── kernel/
-│   │   ├── arch/            # x86: GDT, IDT, ISR, IRQ, ports
-│   │   ├── core/            # kmain, syscalls, init, auth, procfs
-│   │   ├── drivers/         # ATA, PCI, keyboard, serial, RTL8139
-│   │   ├── fs/              # FAT32, EXT2, NTFS, Btrfs, ZFS
-│   │   ├── ipc/             # Shared Memory, Message Queues
-│   │   ├── lib/             # string, vsprintf, printk, rbtree
-│   │   ├── mm/              # buddy, paging, heap, slab, vm
-│   │   ├── net/             # TCP/IP, socket, ARP
-│   │   ├── proc/            # task, sched, signal, pid
-│   │   └── ui/              # framebuffer, terminal, font
-│   ├── link.ld
-│   └── Makefile
-└── userspace/               # Userspace programs
-    ├── libc/                # crt0, syscall wrappers, stdio
-    └── programs/            # init, sh, login, ls, cat, ... (24)`}</code></pre>
+      <div className="project-tree">
+        <pre><span className="tree-line"><span className="tree-dir">Noctua-OS</span><span className="tree-comment">/</span></span>
+<span className="tree-line"><span className="tree-prefix">├──</span> <span className="tree-dir">kernel</span><span className="tree-comment">/                  # Kernel source</span></span>
+<span className="tree-line"><span className="tree-prefix">│   ├──</span> <span className="tree-dir">boot</span><span className="tree-comment">/                # Multiboot header + entry</span></span>
+<span className="tree-line"><span className="tree-prefix">│   ├──</span> <span className="tree-dir">kernel</span><span className="tree-comment">/</span></span>
+<span className="tree-line"><span className="tree-prefix">│   │   ├──</span> <span className="tree-dir">arch</span><span className="tree-comment">/            # x86: GDT, IDT, ISR, IRQ, ports</span></span>
+<span className="tree-line"><span className="tree-prefix">│   │   ├──</span> <span className="tree-dir">core</span><span className="tree-comment">/            # kmain, syscalls, init, auth, procfs</span></span>
+<span className="tree-line"><span className="tree-prefix">│   │   ├──</span> <span className="tree-dir">drivers</span><span className="tree-comment">/         # ATA, PCI, keyboard, serial, RTL8139</span></span>
+<span className="tree-line"><span className="tree-prefix">│   │   ├──</span> <span className="tree-dir">fs</span><span className="tree-comment">/              # FAT32, EXT2, NTFS, Btrfs, ZFS</span></span>
+<span className="tree-line"><span className="tree-prefix">│   │   ├──</span> <span className="tree-dir">ipc</span><span className="tree-comment">/             # Shared Memory, Message Queues</span></span>
+<span className="tree-line"><span className="tree-prefix">│   │   ├──</span> <span className="tree-dir">lib</span><span className="tree-comment">/             # string, vsprintf, printk, rbtree</span></span>
+<span className="tree-line"><span className="tree-prefix">│   │   ├──</span> <span className="tree-dir">mm</span><span className="tree-comment">/              # buddy, paging, heap, slab, vm</span></span>
+<span className="tree-line"><span className="tree-prefix">│   │   ├──</span> <span className="tree-dir">net</span><span className="tree-comment">/             # TCP/IP, socket, ARP</span></span>
+<span className="tree-line"><span className="tree-prefix">│   │   ├──</span> <span className="tree-dir">proc</span><span className="tree-comment">/            # task, sched, signal, pid</span></span>
+<span className="tree-line"><span className="tree-prefix">│   │   └──</span> <span className="tree-dir">ui</span><span className="tree-comment">/              # framebuffer, terminal, font</span></span>
+<span className="tree-line"><span className="tree-prefix">│   ├──</span> <span className="tree-file">link.ld</span></span>
+<span className="tree-line"><span className="tree-prefix">│   └──</span> <span className="tree-file">Makefile</span></span>
+<span className="tree-line"><span className="tree-prefix">└──</span> <span className="tree-dir">userspace</span><span className="tree-comment">/               # Userspace programs</span></span>
+<span className="tree-line"><span className="tree-prefix">    ├──</span> <span className="tree-dir">libc</span><span className="tree-comment">/                # crt0, syscall wrappers, stdio</span></span>
+<span className="tree-line"><span className="tree-prefix">    └──</span> <span className="tree-dir">programs</span><span className="tree-comment">/            # init, sh, login, ls, cat, ... (24)</span></span></pre>
+      </div>
     </>
   );
 }

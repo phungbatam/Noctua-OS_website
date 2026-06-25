@@ -9,6 +9,7 @@
   display: flex;
   flex-direction: column;
   min-height: 100vh;
+  min-width: 0;
 }
 
 .content {
@@ -16,6 +17,7 @@
   padding: 32px 48px;
   max-width: 960px;
   width: 100%;
+  min-width: 0;
 }
 
 @media (max-width: 768px) {
@@ -26,6 +28,9 @@
   .cmd-grid { grid-template-columns: 1fr; }
   .feature-grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
   .cmd-detail-header { flex-direction: column; }
+  .spec-table td:first-child { width: auto; white-space: normal; }
+  th, td { padding: 6px 8px; font-size: 0.85em; }
+  td code { font-size: 0.85em; }
 }
 
 @media (max-width: 480px) {
@@ -35,7 +40,9 @@
   .cmd-detail-body { padding: 16px; }
   .cmd-detail-header { padding: 16px; }
   .cmd-detail-title { font-size: 1.3em; }
-  .spec-table td:first-child { width: auto; white-space: normal; }
+  th, td { padding: 4px 6px; font-size: 0.8em; }
+  td code { font-size: 0.8em; }
+  .table-wrapper table { table-layout: fixed; }
 }
 
 .sidebar-backdrop {

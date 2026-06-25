@@ -57,19 +57,19 @@ export default function Drivers() {
       {categories.map(c => (
         <>
           <h2>{c.title}</h2>
-          <table>
+          <div className="table-wrapper"><table>
             <thead><tr><th style={{width:'140px'}}>File</th><th>Purpose</th></tr></thead>
             <tbody>
               {c.items.map(([file, desc]) => (
                 <tr key={file}><td><code>{file}</code></td><td>{desc}</td></tr>
               ))}
             </tbody>
-          </table>
+          </table></div>
         </>
       ))}
 
       <h2>Driver Registration Interfaces</h2>
-      <table>
+      <div className="table-wrapper"><table>
         <thead><tr><th>Interface</th><th>Function</th><th>Description</th></tr></thead>
         <tbody>
           <tr><td><code>irq_register_handler</code></td><td><code>(int irq, void (*handler)())</code></td><td>Register IRQ handler</td></tr>
@@ -78,7 +78,7 @@ export default function Drivers() {
           <tr><td><code>netif_register</code></td><td><code>(netif_t *iface)</code></td><td>Register network interface</td></tr>
           <tr><td><code>netif_get</code></td><td><code>(const char *name)</code></td><td>Get NIC by name</td></tr>
         </tbody>
-      </table>
+      </table></div>
     </>
   );
 }

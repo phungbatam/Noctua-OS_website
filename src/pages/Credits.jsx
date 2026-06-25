@@ -75,14 +75,14 @@ export default function Credits() {
       </div>
 
       <h2>{t('credits.acknowledgments')}</h2>
-      <table>
+      <div className="table-wrapper"><table>
         <thead><tr>{ackData[0].map((h, i) => <th key={i}>{h}</th>)}</tr></thead>
         <tbody>
           {ackData.slice(1).map((row, i) => (
             <tr key={i}>{row.map((c, j) => <td key={j}>{c}</td>)}</tr>
           ))}
         </tbody>
-      </table>
+      </table></div>
 
       <h2>{t('credits.timeline')}</h2>
       <ol className="step-list">

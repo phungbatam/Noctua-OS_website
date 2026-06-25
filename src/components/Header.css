@@ -6,6 +6,9 @@
   border-bottom: 1px solid var(--border);
   background: var(--bg-secondary);
   min-height: var(--header-height);
+  position: sticky;
+  top: 0;
+  z-index: 50;
 }
 
 .header-title {

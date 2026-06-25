@@ -18,7 +18,7 @@ export default function SyscallReference() {
       </div>
 
       <h2>{t('syscalls.table')}</h2>
-      <table className="syscall-table">
+      <div className="table-wrapper"><table className="syscall-table">
         <thead><tr>{table[0].map((h, i) => <th key={i}>{h}</th>)}</tr></thead>
         <tbody>
           {table.slice(1).map(row => (
@@ -31,7 +31,7 @@ export default function SyscallReference() {
             </tr>
           ))}
         </tbody>
-      </table>
+      </table></div>
     </>
   );
 }

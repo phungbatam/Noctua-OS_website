@@ -24,6 +24,10 @@
   --font-mono: 'Cascadia Code', 'Fira Code', 'JetBrains Mono', monospace;
 }
 
+html {
+  scroll-padding-top: var(--header-height);
+}
+
 body {
   font-family: var(--font-sans);
   background: var(--bg-primary);
@@ -104,11 +108,18 @@ th, td {
   border: 1px solid var(--border);
   padding: 8px 12px;
   text-align: left;
+  word-break: break-word;
+  overflow-wrap: break-word;
+}
+
+td code, th code {
+  word-break: break-word;
 }
 
 .table-wrapper {
   overflow-x: auto;
   margin: 16px 0;
+  min-width: 0;
 }
 
 .table-wrapper table {
@@ -119,6 +130,7 @@ th {
   background: var(--bg-tertiary);
   color: #ffffff;
   font-weight: 600;
+  white-space: normal;
 }
 
 tr:nth-child(even) {
@@ -168,6 +180,51 @@ strong { color: #ffffff; }
   border-color: var(--accent);
   color: var(--accent);
   text-decoration: none;
+}
+
+/* ── Command Block ── */
+/* ── Project Tree ── */
+.project-tree {
+  margin: 16px 0;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent);
+}
+
+.project-tree pre {
+  margin: 0;
+  border: none;
+  border-radius: 0;
+  background: var(--bg-secondary);
+  padding: 20px;
+  font-size: 0.85em;
+  line-height: 1.65;
+  overflow-x: auto;
+}
+
+.tree-line {
+  display: block;
+  white-space: pre;
+}
+
+.tree-prefix {
+  color: var(--text-muted);
+  user-select: none;
+}
+
+.tree-dir {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.tree-file {
+  color: var(--text-primary);
+}
+
+.tree-comment {
+  color: var(--text-muted);
+  font-style: italic;
 }
 
 /* ── Command Reference ── */

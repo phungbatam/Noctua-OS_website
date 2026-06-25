@@ -1,8 +1,10 @@
+import CodeBlock from '../components/CodeBlock';
+
 export default function BuildGuide() {
   return (
     <>
       <h2>Prerequisites</h2>
-      <table>
+      <div className="table-wrapper"><table>
         <thead><tr><th>Tool</th><th>Purpose</th></tr></thead>
         <tbody>
           <tr><td><code>gcc</code> (i386)</td><td>C compiler, freestanding, -m32</td></tr>
@@ -13,22 +15,22 @@ export default function BuildGuide() {
           <tr><td><code>qemu-system-i386</code></td><td>Emulator for testing</td></tr>
           <tr><td><code>parted</code>, <code>mkfs.fat</code></td><td>Create HDD image with FAT32</td></tr>
         </tbody>
-      </table>
+      </table></div>
 
       <h2>Build Kernel</h2>
       <div className="card">
         <h3 style={{marginTop:0}}>Quick Build</h3>
-        <pre><code>cd kernel
+        <CodeBlock>{`cd kernel
 make              # build kernel (noctua.bin)
 make iso          # build bootable ISO (noctua.iso)
-make hdd.img      # build 64MB FAT32 HDD image</code></pre>
+make hdd.img      # build 64MB FAT32 HDD image`}</CodeBlock>
       </div>
 
       <h2>Build Userspace</h2>
       <div className="card">
-        <pre><code>cd userspace
+        <CodeBlock>{`cd userspace
 make              # compile libc + 24 programs
-make install-fs   # copy ELFs to fs/bin/</code></pre>
+make install-fs   # copy ELFs to fs/bin/`}</CodeBlock>
         <p style={{marginTop:8, color:'var(--text-secondary)'}}>
           Userspace must be built <strong>before</strong> <code>make hdd.img</code> in the kernel directory,
           as the HDD image copies binaries from <code>userspace/fs/bin/</code>.
@@ -36,7 +38,7 @@ make install-fs   # copy ELFs to fs/bin/</code></pre>
       </div>
 
       <h2>Run in QEMU</h2>
-      <table>
+      <div className="table-wrapper"><table>
         <thead><tr><th>Command</th><th>Description</th></tr></thead>
         <tbody>
           <tr><td><code>make run</code></td><td>Boot from ISO with GUI (USB tablet for mouse)</td></tr>
@@ -46,7 +48,7 @@ make install-fs   # copy ELFs to fs/bin/</code></pre>
           <tr><td><code>make run-nographic</code></td><td>Headless — all output via serial console</td></tr>
           <tr><td><code>make run-vnc</code></td><td>VNC display at :0 (connect to port 5900)</td></tr>
         </tbody>
-      </table>
+      </table></div>
 
       <h2>Build Process Details</h2>
       <div className="feature-grid">

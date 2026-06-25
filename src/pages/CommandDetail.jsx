@@ -1,5 +1,6 @@
 import { useParams, Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import CodeBlock from '../components/CodeBlock';
 
 const allCmds = [
   'cd', 'exit', 'help', 'echo', 'clear',
@@ -146,7 +147,7 @@ export default function CommandDetail() {
             <section>
               <h3 className="cmd-detail-section-title">Examples</h3>
               {cmdExamples.map((ex, i) => (
-                <pre key={i} style={{margin:'6px 0'}}><code>$ {ex}</code></pre>
+                <CodeBlock key={i} compact>{'$ ' + ex}</CodeBlock>
               ))}
             </section>
           )}

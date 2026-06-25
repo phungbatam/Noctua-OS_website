@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import CodeBlock from '../components/CodeBlock';
 
 export default function InstallationGuide() {
   const { t } = useTranslation();
@@ -21,76 +22,76 @@ export default function InstallationGuide() {
       </div>
 
       <h2>{t('installation.requirements')}</h2>
-      <table>
+      <div className="table-wrapper"><table>
         <thead><tr>{reqs[0].map((h, i) => <th key={i}>{h}</th>)}</tr></thead>
         <tbody>
           {reqs.slice(1).map((row, i) => (
             <tr key={i}>{row.map((c, j) => <td key={j}>{c}</td>)}</tr>
           ))}
         </tbody>
-      </table>
+      </table></div>
 
       <h2>{t('installation.building')}</h2>
       <p>{t('installation.building_desc')}</p>
 
       <h3>{t('installation.quickBuild')}</h3>
-      <pre><code>{`$ git clone <repo-url> Noctua-OS
+      <CodeBlock>{`$ git clone <repo-url> Noctua-OS
 $ cd Noctua-OS/kernel
-$ make all`}</code></pre>
+$ make all`}</CodeBlock>
       <p>{t('installation.artifacts')}</p>
-      <table>
+      <div className="table-wrapper"><table>
         <thead><tr>{artifacts[0].map((h, i) => <th key={i}>{h}</th>)}</tr></thead>
         <tbody>
           {artifacts.slice(1).map((row, i) => (
             <tr key={i}>{row.map((c, j) => <td key={j}>{c}</td>)}</tr>
           ))}
         </tbody>
-      </table>
+      </table></div>
 
       <h2>{t('installation.qemu')}</h2>
       <p>{t('installation.qemu_desc')}</p>
 
       <h3>{t('installation.graphical')}</h3>
-      <pre><code>make run                  # {t('installation.graphical_desc')}</code></pre>
+      <CodeBlock>make run                  # {t('installation.graphical_desc')}</CodeBlock>
 
       <h3>{t('installation.headless')}</h3>
-      <pre><code>make run-nographic        # {t('installation.headless_desc')}
-                           # {t('installation.headless_note')}</code></pre>
+      <CodeBlock>make run-nographic        # {t('installation.headless_desc')}
+                           # {t('installation.headless_note')}</CodeBlock>
 
       <h3>{t('installation.vnc')}</h3>
-      <pre><code>make run-vnc              # {t('installation.vnc_desc')}
-                           # {t('installation.vnc_note')}</code></pre>
+      <CodeBlock>make run-vnc              # {t('installation.vnc_desc')}
+                           # {t('installation.vnc_note')}</CodeBlock>
 
       <h3>{t('installation.debug')}</h3>
-      <pre><code>make run-debug            # {t('installation.debug_desc')}
-                           # {t('installation.debug_note')}</code></pre>
+      <CodeBlock>make run-debug            # {t('installation.debug_desc')}
+                           # {t('installation.debug_note')}</CodeBlock>
 
       <h3>{t('installation.manual')}</h3>
-      <pre><code>{`qemu-system-i386 \\
+      <CodeBlock>{`qemu-system-i386 \\
   -boot order=d \\
   -drive file=hdd.img,format=raw \\
   -cdrom noctua.iso \\
-  -nographic`}</code></pre>
+  -nographic`}</CodeBlock>
       <p>{t('installation.requires')} <code>noctua.iso</code> and <code>hdd.img</code> in the current directory.</p>
 
       <h2>{t('installation.physical')}</h2>
 
       <h3>{t('installation.usb')}</h3>
       <p>{t('installation.usb_desc')}</p>
-      <pre><code># Identify your USB device
+      <CodeBlock>{`# Identify your USB device
 $ lsblk
 
-# {t('installation.usb_warn')}
+# ${t('installation.usb_warn')}
 $ sudo dd if=noctua.iso of=/dev/sdX bs=4M status=progress
-$ sync</code></pre>
+$ sync`}</CodeBlock>
       <p>{t('installation.usb_boot')}</p>
 
       <h3>{t('installation.cd')}</h3>
-      <pre><code># Burn ISO to CD-RW
+      <CodeBlock>{`# Burn ISO to CD-RW
 $ wodim -v -eject noctua.iso
 
 # Or using growisofs for DVD
-$ growisofs -dvd-compat -Z /dev/dvd=noctua.iso</code></pre>
+$ growisofs -dvd-compat -Z /dev/dvd=noctua.iso`}</CodeBlock>
 
       <h2>{t('installation.bootProcess')}</h2>
       <ol className="step-list">
@@ -104,14 +105,14 @@ $ growisofs -dvd-compat -Z /dev/dvd=noctua.iso</code></pre>
       <p>See <a href="#!/boot-flow">Boot Flow</a> for a detailed diagram.</p>
 
       <h2>{t('installation.firstBoot')}</h2>
-      <table>
+      <div className="table-wrapper"><table>
         <thead><tr>{firstBoot[0].map((h, i) => <th key={i}>{h}</th>)}</tr></thead>
         <tbody>
           {firstBoot.slice(1).map((row, i) => (
             <tr key={i}>{row.map((c, j) => <td key={j}>{c}</td>)}</tr>
           ))}
         </tbody>
-      </table>
+      </table></div>
 
       <h2>{t('installation.download')}</h2>
       <div className="card" style={{ padding: '24px' }}>
