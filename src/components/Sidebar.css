@@ -1,0 +1,109 @@
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: var(--sidebar-width);
+  height: 100vh;
+  background: var(--bg-secondary);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  z-index: 100;
+  overflow-y: auto;
+}
+
+.sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.sidebar-logo {
+  font-size: 32px;
+  line-height: 1;
+}
+
+.sidebar-title {
+  font-size: 1.1em;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.sidebar-subtitle {
+  font-size: 0.8em;
+  color: var(--text-muted);
+}
+
+.sidebar-nav {
+  flex: 1;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.sidebar-section {
+  font-size: 0.7em;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--text-muted);
+  padding: 16px 12px 4px;
+  margin-top: 4px;
+}
+
+.sidebar-section:first-child {
+  margin-top: 0;
+}
+
+.sidebar-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 6px;
+  color: var(--text-secondary);
+  font-size: 0.9em;
+  transition: all 0.15s;
+  text-decoration: none;
+  box-shadow: none;
+  transform: none;
+}
+
+.sidebar-link:hover {
+  background: var(--bg-tertiary);
+  color: var(--text-primary);
+  text-decoration: none;
+  box-shadow: 0 0 14px rgba(68, 136, 255, 0.15), inset 0 0 20px rgba(68, 136, 255, 0.03);
+  transform: none;
+}
+
+.sidebar-link:active {
+  background: var(--bg-tertiary);
+  color: var(--accent);
+  box-shadow: 0 0 20px rgba(68, 136, 255, 0.3), inset 0 0 30px rgba(68, 136, 255, 0.05);
+  transform: none;
+}
+
+.sidebar-link.active {
+  background: var(--bg-tertiary);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.sidebar-icon {
+  width: 20px;
+  text-align: center;
+  font-size: 1.1em;
+}
+
+.sidebar-footer {
+  padding: 16px 20px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8em;
+  color: var(--text-muted);
+}

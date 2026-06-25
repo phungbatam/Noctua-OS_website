@@ -1,0 +1,55 @@
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 48px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-secondary);
+  min-height: var(--header-height);
+}
+
+.header-title {
+  margin: 0;
+  font-size: 1.2em;
+  border: none;
+  padding: 0;
+}
+
+.header-badge {
+  display: flex;
+  gap: 8px;
+}
+
+.lang-switcher {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  cursor: pointer;
+  font-size: 0.85em;
+  margin-left: 16px;
+  transition: background 0.15s, border-color 0.15s, box-shadow 0.1s, transform 0.1s;
+  box-shadow: none;
+}
+
+.lang-switcher:hover {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+  box-shadow: 0 0 16px rgba(68, 136, 255, 0.25);
+  transform: translateY(-1px);
+}
+
+.lang-switcher:active {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+  box-shadow: 0 0 22px rgba(68, 136, 255, 0.4);
+  transform: translateY(-2px);
+}
+
+.lang-flag { font-size: 1.1em; }
+.lang-label { font-weight: 600; letter-spacing: 0.5px; }

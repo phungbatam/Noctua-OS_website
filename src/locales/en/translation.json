@@ -1,0 +1,585 @@
+{
+  "lang": {
+    "en": "English",
+    "vi": "Tiếng Việt"
+  },
+  "sidebar": {
+    "section_start": "Getting Started",
+    "section_internals": "System Internals",
+    "section_reference": "Reference",
+    "section_about": "About",
+    "home": "Home",
+    "installation": "Installation",
+    "buildGuide": "Build Guide",
+    "bootFlow": "Boot Flow",
+    "subsystems": "Kernel Subsystems",
+    "drivers": "Drivers",
+    "commands": "Command Reference",
+    "filesystem": "Filesystem Layout",
+    "config": "Configuration",
+    "syscalls": "Syscall Reference",
+    "credits": "Credits"
+  },
+  "header": {
+    "monolithic": "Monolithic",
+    "arch": "x86 i386",
+    "titles": {
+      "/": "Noctua OS Documentation",
+      "/installation": "Installation Guide",
+      "/build-guide": "Build Guide",
+      "/boot-flow": "Boot Flow",
+      "/subsystems": "Kernel Subsystems",
+      "/drivers": "Drivers",
+      "/commands": "Command Reference",
+      "/filesystem": "Filesystem Layout",
+      "/config": "Configuration Guide",
+      "/syscalls": "Syscall Reference",
+      "/credits": "Credits"
+    }
+  },
+  "home": {
+    "title": "Noctua OS",
+    "subtitle": "A from-scratch monolithic x86 32-bit operating system.",
+    "subtitle_detail": "Featuring a CFS scheduler, virtual memory, TCP/IP stack, multiple filesystems, System V IPC, framebuffer UI, and 24 userspace programs.",
+    "specs": "Specifications",
+    "specs_data": [
+      ["Architecture", "x86 32-bit protected mode"],
+      ["Type", "Monolithic kernel"],
+      ["Language", "C (gnu99) + Assembly (NASM)"],
+      ["Memory", "Paging (4KB pages), Buddy allocator"],
+      ["Scheduler", "CFS-inspired with vruntime"],
+      ["Filesystems", "FAT32 (primary), EXT2, NTFS, Btrfs, ZFS"],
+      ["Network", "TCP/IP stack: ARP, IP, ICMP, UDP, TCP"],
+      ["IPC", "Shared Memory, Message Queues, Pipes, Signals"],
+      ["Display", "VBE framebuffer 640x400 32bpp"],
+      ["Console", "VGA text + Serial (COM1, 115200 8N1)"],
+      ["Syscalls", "51 syscalls via int 0x80"],
+      ["Userspace", "24 programs, custom libc"]
+    ],
+    "features": "Key Features",
+    "features_data": [
+      ["Process Management", "CFS scheduler, fork, execve, waitpid, signals, nice"],
+      ["Memory Management", "Physical buddy allocator, x86 paging, kernel heap, slab cache, per-process VM"],
+      ["Filesystem", "VFS with FAT32 driver, /proc virtual fs, /dev devfs, block cache"],
+      ["Networking", "Socket API, ARP/IP/ICMP/UDP/TCP, RTL8139 NIC driver"],
+      ["IPC", "System V Shared Memory, System V Message Queues, pipes, signals"],
+      ["Authentication", "Users, groups, password hashing (djb2 variant), login/logout"],
+      ["UI", "Framebuffer 640x400 32bpp, terminal with scrollback, boot menu"],
+      ["Drivers", "ATA PIO, AHCI, Partition (MBR/GPT), PCI, PS/2 keyboard/mouse, serial, PIT, RTC, RTL8139"],
+      ["Debug", "Kernel debug console (F12), /proc, dmesg, klog"]
+    ],
+    "projectStructure": "Project Structure"
+  },
+  "installation": {
+    "intro": "Noctua OS boots from a bootable ISO via GRUB (multiboot). The ISO contains the kernel binary and can be used in QEMU, written to USB, or burned to CD.",
+    "requirements": "System Requirements",
+    "requirements_data": [
+      ["Component", "Minimum", "Recommended"],
+      ["CPU", "x86 32-bit (i586+)", "Pentium III or better"],
+      ["Memory", "32 MB", "128 MB+"],
+      ["Storage", "64 MB (HDD image)", "512 MB+"],
+      ["Display", "VGA (text mode)", "VBE 640x400 32bpp"],
+      ["Boot", "GRUB + ISO (cdrom)", "GRUB + ISO (cdrom/USB)"]
+    ],
+    "building": "Building from Source",
+    "building_desc": "The build system uses GNU Make with a cross-compiler targeting i386-elf.",
+    "quickBuild": "Quick Build",
+    "artifacts": "After building, the following artifacts are produced:",
+    "artifacts_data": [
+      ["File", "Description"],
+      ["noctua.bin", "Kernel + userspace flat binary (multiboot)"],
+      ["noctua.iso", "Bootable ISO image (GRUB + kernel)"],
+      ["hdd.img", "64 MB FAT32 HDD image with userspace binaries"]
+    ],
+    "qemu": "Running in QEMU (Development)",
+    "qemu_desc": "The Makefile provides several QEMU targets for different use cases:",
+    "graphical": "Graphical (VGA)",
+    "graphical_desc": "ISO + HDD, full graphical window",
+    "headless": "Headless (Serial Console)",
+    "headless_desc": "No window, serial console in terminal",
+    "headless_note": "Type \"1\" + Enter at blind boot menu",
+    "vnc": "Remote Desktop (VNC)",
+    "vnc_desc": "Graphical output over VNC (:0)",
+    "vnc_note": "Connect: vncviewer localhost:0",
+    "debug": "Debugging (QEMU + GDB)",
+    "debug_desc": "QEMU with -s -S, wait for GDB",
+    "debug_note": "Then in another terminal: gdb -ex \"target remote localhost:1234\" -ex \"symbol-file noctua.bin\"",
+    "manual": "Manual QEMU Command",
+    "requires": "Requires:",
+    "physical": "Installing to Physical Media",
+    "usb": "USB Drive",
+    "usb_desc": "Write the ISO directly to a USB drive (replace /dev/sdX with your device):",
+    "usb_warn": "Write ISO to USB (destructive — all data on /dev/sdX will be lost!)",
+    "usb_boot": "Boot the target machine from the USB drive (may require disabling Secure Boot / enabling legacy boot).",
+    "cd": "CD/DVD",
+    "bootProcess": "Boot Process",
+    "boot_steps": [
+      ["BIOS/UEFI", "POST, select boot device (USB/CD/HDD)"],
+      ["GRUB", "Loads noctua.bin via multiboot protocol"],
+      ["Boot Menu", "Press 1 over serial or Enter on VGA to boot"],
+      ["Kernel Init", "GDT, IDT, memory, scheduler, drivers, filesystem, network"],
+      ["Login", "Kernel spawns init → login → shell prompt ($)"]
+    ],
+    "firstBoot": "First Boot — What to Expect",
+    "firstBoot_data": [
+      ["Stage", "Output"],
+      ["GRUB", "Grub loading, then \"Noctua OS v1.0\" banner"],
+      ["Boot Menu", "Press key to select boot option"],
+      ["Kernel Init", "Log messages: serial init, GDT/IDT, memory, drivers"],
+      ["Filesystem", "\"fat_init: mounted\" (FAT32 root filesystem)"],
+      ["Network", "\"rtl8139_init: eth0 MAC 52:54:00:12:34:56\""],
+      ["Login", "\"Noctua OS login:\" prompt"]
+    ],
+    "betaNotice": "⚠ Experimental Build",
+    "betaNotice_desc": "Noctua OS is currently in early development / testing phase. This is an experimental build intended for developers and enthusiasts. Do NOT install on production machines or critical systems. Data loss may occur.",
+    "download": "Download ISO",
+    "download_desc": "The ISO installer image is currently not available for public download.",
+    "download_status": "Status: Ready — Pre-built ISO available",
+    "download_note": "You can also build the ISO yourself from source, or download a pre-built release from GitHub.",
+    "buildFromSource": "Or build from source:",
+    "buildGuideLink": "Build Guide",
+    "limitations": "Known Limitations",
+    "limitations_items": [
+      "Requires legacy BIOS boot (no UEFI support)",
+      "Network is statically configured (10.0.2.15 for QEMU user-mode)",
+      "ATA PIO only (no AHCI on real hardware without SATA controller in legacy mode)",
+      "No installer — the HDD image must be pre-populated with userspace binaries"
+    ]
+  },
+  "bootFlow": {
+    "title": "Boot Flow",
+    "intro": "The boot sequence of Noctua OS proceeds through several well-defined stages, from power-on to the login prompt.",
+    "diagram": "Boot Sequence Diagram",
+    "stage1": "Stage 1: BIOS / UEFI",
+    "stage1_desc": "On power-on, the CPU starts in real mode at 0xFFFFFFF0 (BIOS). The BIOS performs POST, initializes hardware, and selects a boot device according to the configured priority. For Noctua OS, the boot device is an ISO9660 CD/DVD (or a USB drive emulating a CD-ROM).",
+    "stage2": "Stage 2: GRUB (Multiboot)",
+    "stage2_desc": "GRUB loads noctua.bin from the ISO into memory. The multiboot header (at offset 0 of noctua.bin) specifies alignment requirements, memory map request, and video mode preferences. GRUB switches to protected mode and jumps to the kernel's entry point (_start in boot.asm) with EAX containing the magic number 0x2BADB002 and EBX pointing to the multiboot info structure.",
+    "stage3": "Stage 3: Assembly Entry (boot.asm)",
+    "stage3_desc": "The NASM entry point sets up a minimal C environment: it initializes a temporary stack, enables A20 gate (if not already enabled by BIOS/GRUB), and calls kmain(). All registers are passed through for later use.",
+    "stage4": "Stage 4: kmain() — Kernel Main",
+    "stage4_desc": "kmain() is the C entry point in kernel/core/main.c. It performs initialization in this order: serial console (early logging), GDT (full flat model with user segments), GDB stub (if enabled), physical memory (parse multiboot memory map, init buddy allocator), x86 paging (identity map first 4MB + kernel at 3GB), kernel heap + slab allocator, IDT (interrupt handlers, IRQs, syscall gate at int 0x80), timer (PIT at 100Hz), scheduler, ATA and PCI drivers, filesystem (FAT32 + VFS), networking (ARP, IP, ICMP, UDP, TCP, socket API), keyboard and PS/2, framebuffer and terminal, auth system, initd service manager, /proc and /dev filesystems.",
+    "stage5": "Stage 5: Init Process",
+    "stage5_desc": "After all subsystems are initialized, kmain() creates the init task (PID 1) which runs init_process_entry(). This loop calls /etc/rc if present, then repeatedly spawns /bin/login. On successful login, the shell (/bin/sh) is spawned for the authenticated user.",
+    "timing": "Boot Timing",
+    "timing_data": [
+      ["Stage", "Approx. Time", "Notes"],
+      ["BIOS/UEFI", "1–5 sec", "POST, hardware detection, boot device selection"],
+      ["GRUB", "0.5–2 sec", "Loading noctua.bin from ISO"],
+      ["boot.asm", "&lt;0.01 sec", "Tiny assembly stub"],
+      ["kmain serial init", "&lt;0.01 sec", "Early serial for debugging"],
+      ["kmain GDT/IDT", "&lt;0.01 sec", "Descriptor tables"],
+      ["kmain memory init", "0.02–0.1 sec", "Page table and heap setup"],
+      ["kmain drivers", "0.1–0.5 sec", "ATA, PCI, keyboard, RTL8139 probing"],
+      ["kmain filesystem", "0.01–0.1 sec", "FAT32 mount on HDD"],
+      ["kmain networking", "0.05–0.2 sec", "ARP, IP, TCP stack init"],
+      ["init → login", "0.01–0.05 sec", "Spawn userspace init, login prompt"]
+    ],
+    "total": "Total: approximately 2–8 seconds in QEMU."
+  },
+  "subsystems": {
+    "title": "Kernel Subsystems",
+    "intro": "Noctua OS is a monolithic kernel where all core subsystems run in privileged ring 0. The major subsystems are described below.",
+    "arch": "Architecture (arch)",
+    "arch_desc": "Low-level x86 hardware abstraction: GDT (Global Descriptor Table) with flat model and user segments, IDT (Interrupt Descriptor Table) with 256 entries including ISRs, IRQs, and the syscall gate at int 0x80, port I/O wrappers (inb/outb/inw/outw/inl/outl), CPUID detection, TSS for privilege switching.",
+    "core": "Core",
+    "core_desc": "Central kernel services: kmain() — initialization orchestrator, syscall dispatcher (51 syscalls), kernel shell with serial input, initd runlevel-based service manager, auth (user/group/password), procfs virtual filesystem, device filesystem.",
+    "drivers": "Drivers",
+    "drivers_desc": "Hardware drivers: ATA PIO (read/write sectors), AHCI (SATA), Partition (MBR/GPT reader), PCI bus scanner, PS/2 keyboard/mouse, serial (COM1, 115200 baud), PIT (100Hz timer), RTC (CMOS clock), RTL8139 (10/100 Mbps NIC), audio (PC speaker).",
+    "fs": "Filesystem",
+    "fs_desc": "Filesystem stack: Virtual File System (VFS) with inodes and file operations, FAT32 (full read/write, long filename support), EXT2 (read/write), NTFS (read-only), Btrfs (read-only), ZFS (read-only), block cache with LRU, directory entry cache.",
+    "ipc": "IPC",
+    "ipc_desc": "Inter-process communication: System V Shared Memory (shmget, shmat, shmdt, shmctl), System V Message Queues (msgget, msgsnd, msgrcv, msgctl), Pipes (pipe, read, write), Signals (kill, signal handlers for SIGKILL, SIGTERM, SIGUSR1, SIGUSR2).",
+    "lib": "Library",
+    "lib_desc": "Kernel utility library: string.h (memcpy, memset, strcpy, etc.), vsprintf family (snprintf, sprintf, vfprintf), printk kernel logging with priority levels, red-black tree (rbtree.h) for scheduler and cache, CRC32, hash functions, kpanic.",
+    "mm": "Memory Management",
+    "mm_desc": "Physical memory: buddy allocator (power-of-two free lists, O(log n) allocation), contiguous block allocator, slab cache for small objects (task struct, inodes, etc.)",
+    "mm_vm": "Virtual memory: x86 paging with 4KB pages, recursive page table mapping, per-process address spaces, demand paging, page fault handler, copy-on-write for fork(). Stack guard pages, mmap/munmap system calls.",
+    "net": "Networking",
+    "net_desc": "Network stack: ARP (IPv4 address resolution), IP (routing, fragmentation), ICMP (ping echo/reply), UDP (connectionless datagrams), TCP (connection-oriented streams with retransmission and sliding window), Socket API (socket, bind, listen, accept, connect, send, recv).",
+    "proc": "Process Management",
+    "proc_desc": "CFS (Completely Fair Scheduler) using red-black trees with vruntime tracking, tickless idle, process states (RUNNING, SLEEPING, WAITING, STOPPED, ZOMBIE), fork() with COW, execve() with ELF loader, nice/renice, waitpid(), PID allocation with bitmap.",
+    "ui": "UI",
+    "ui_desc": "VBE framebuffer mode switching (640x400 32bpp), terminal with scrollback buffer, line wrapping, color support, boot menu, built-in PSF font, cursor rendering."
+  },
+  "drivers": {
+    "title": "Drivers",
+    "intro": "Noctua OS includes hardware drivers for a typical x86 PC. All drivers run in kernel mode (ring 0) and communicate with hardware via port I/O, MMIO, or PCI configuration space.",
+    "summary": "Driver Summary",
+    "summary_data": [
+      ["Driver", "Type", "Description"],
+      ["ATA PIO", "Storage", "Parallel ATA read/write via PIO (Programmed I/O) on primary and secondary channels"],
+      ["AHCI", "Storage", "Advanced Host Controller Interface for SATA (serial ATA)"],
+      ["Partition", "Storage", "MBR and GPT partition table reader"],
+      ["PCI", "Bus", "PCI configuration space scanner, BAR enumeration"],
+      ["PS/2 Keyboard", "Input", "8042 controller, scancode set 1 translation, shift/ctrl/alt modifiers"],
+      ["PS/2 Mouse", "Input", "8042 auxiliary device, relative movement, scroll wheel"],
+      ["Serial", "Char", "COM1 (0x3F8) 16550 UART, 115200 baud 8N1, polled + interrupt mode"],
+      ["PIT", "Timer", "8253 PIT at 100Hz for scheduler ticks"],
+      ["RTC", "Timer", "CMOS RTC for wall clock time"],
+      ["RTL8139", "Network", "Realtek 8139 10/100 Ethernet, PCI, PIO + interrupt, 4 TX descriptors + RX ring"],
+      ["PC Speaker", "Audio", "8253/8255 PC speaker beeper, simple tone generation"]
+    ],
+    "ata": "ATA PIO Driver",
+    "ata_desc": "The ATA PIO driver (kernel/drivers/ata.c) manages up to 4 drives on primary/secondary channels. It identifies devices via IDENTIFY command, reads/writes sectors using PIO (28-bit LBA), and exposes a block device interface to the filesystem layer.",
+    "rtl8139": "RTL8139 NIC Driver",
+    "rtl8139_desc": "The RTL8139 driver (kernel/drivers/rtl8139.c) controls the Realtek 8139 Fast Ethernet controller. It uses PCI BAR I/O space, configures 4 TX descriptors and a 64KB RX ring buffer, handles packet transmission and reception through interrupts, and implements a minimal phy for link status. The driver probes PCI vendor:device 0x10EC:0x8139.",
+    "ps2": "PS/2 Keyboard & Mouse",
+    "ps2_desc": "The PS/2 controller driver (kernel/drivers/ps2.c) manages both the keyboard (port 0x60/0x64) and auxiliary mouse device. It uses scancode set 1 and translates to ASCII via a lookup table. The mouse driver reports relative movement and button state."
+  },
+  "commands": {
+    "title": "Command Reference",
+    "intro": "This page documents all userspace commands available in Noctua OS. Commands are located in /bin/ and are statically linked ELF32 binaries. The shell (/bin/sh) searches /bin and /system when executing external commands.",
+    "searchPlaceholder": "Search commands...",
+    "noResults": "No commands match your search.",
+    "back": "Back to Command Reference",
+    "details": "Command Details",
+    "shellBuiltins": "Shell Builtins",
+    "fileCmds": "File Commands",
+    "systemCmds": "System Commands",
+    "authCmds": "Authentication Commands",
+    "debug": "Debug",
+    "cd": {
+      "name": "cd — change working directory",
+      "synopsis": "cd [dir]",
+      "desc": "Change the current working directory to dir. With no argument, changes to /."
+    },
+    "exit": {
+      "name": "exit — exit the shell",
+      "synopsis": "exit [code]",
+      "desc": "Exit the current shell session with optional exit code (default 0)."
+    },
+    "help": {
+      "name": "help — display help information",
+      "synopsis": "help [command]",
+      "desc": "Display usage information for built-in commands or general help."
+    },
+    "echo": {
+      "name": "echo — display a line of text",
+      "synopsis": "echo [string ...]",
+      "desc": "Print the arguments to standard output separated by spaces, followed by a newline."
+    },
+    "clear": {
+      "name": "clear — clear the terminal screen",
+      "synopsis": "clear",
+      "desc": "Clear the terminal display and reset the cursor position to the top-left."
+    },
+    "ls": {
+      "name": "ls — list directory contents",
+      "synopsis": "ls [path...]",
+      "desc": "List the contents of each given directory or file. With no arguments, lists the current directory.",
+      "exit": "0 on success, 1 on error."
+    },
+    "cat": {
+      "name": "cat — concatenate and display files",
+      "synopsis": "cat [file...]",
+      "desc": "Read each file in sequence and write it to standard output."
+    },
+    "mkdir": {
+      "name": "mkdir — create a directory",
+      "synopsis": "mkdir dir",
+      "desc": "Create a new empty directory at the given path."
+    },
+    "rm": {
+      "name": "rm — remove files",
+      "synopsis": "rm file",
+      "desc": "Remove (delete) the given file from the filesystem."
+    },
+    "ps": {
+      "name": "ps — report process status",
+      "synopsis": "ps",
+      "desc": "Display information about active processes: PID, name, state, priority."
+    },
+    "top": {
+      "name": "top — display system processes",
+      "synopsis": "top",
+      "desc": "Read and display process information from /proc. Shows PID, name, state, and priority in a tabular format."
+    },
+    "killall": {
+      "name": "killall — kill processes by name",
+      "synopsis": "killall name",
+      "desc": "Send SIGKILL to all processes matching the given name."
+    },
+    "uname": {
+      "name": "uname — print system information",
+      "synopsis": "uname",
+      "desc": "Display system information including OS name, kernel version, architecture, and hostname."
+    },
+    "uptime": {
+      "name": "uptime — show system uptime",
+      "synopsis": "uptime",
+      "desc": "Display how long the system has been running since boot, in seconds."
+    },
+    "free": {
+      "name": "free — display memory usage",
+      "synopsis": "free",
+      "desc": "Show total, used, and free memory (physical + kernel heap) from /proc/meminfo."
+    },
+    "dmesg": {
+      "name": "dmesg — print kernel log buffer",
+      "synopsis": "dmesg",
+      "desc": "Display the kernel ring buffer messages (printk/klog output). Useful for debugging boot issues."
+    },
+    "sysinfo": {
+      "name": "sysinfo — display system information",
+      "synopsis": "sysinfo",
+      "desc": "Show detailed system information: CPU vendor, brand, total memory, kernel version, uptime, and current user."
+    },
+    "reboot": {
+      "name": "reboot — reboot the system",
+      "synopsis": "reboot",
+      "desc": "Immediately reboot the machine by sending 0xFE to the PS/2 controller (keyboard reset)."
+    },
+    "login": {
+      "name": "login — begin a session on the system",
+      "synopsis": "login",
+      "desc": "Prompt for username and password. After 3 failed attempts, the system halts. On success, spawn a shell. Managed by /bin/init in a loop."
+    },
+    "su": {
+      "name": "su — substitute user identity",
+      "synopsis": "su [user]",
+      "desc": "Authenticate as the given user (password required) and spawn a shell. With no argument, defaults to root."
+    },
+    "useradd": {
+      "name": "useradd — create a new user",
+      "synopsis": "useradd username",
+      "desc": "Create a new user account. The user will be prompted to set a password."
+    },
+    "passwd": {
+      "name": "passwd — change user password",
+      "synopsis": "passwd [user]",
+      "desc": "Change the password for the given user (or current user if no argument). Prompts for current password then new password."
+    },
+    "id": {
+      "name": "id — display user identity",
+      "synopsis": "id",
+      "desc": "Show the current username, UID, GID, and group memberships."
+    },
+    "debug_con": {
+      "name": "debug_con — enter kernel debug console",
+      "synopsis": "debug_con (or press F12 in the kernel shell)",
+      "desc1": "Switch to the kernel-mode debug console. Provides:",
+      "desc_items": ["Memory viewer — inspect arbitrary physical/virtual addresses", "Register viewer — examine CPU register state", "Breakpoint manager — set/clear/list breakpoints", "Task lister — view all tasks with their states", "Stack trace — dump current call stack"],
+      "note": "This is a kernel-mode feature accessible from either the kernel shell (F12) or the debug_con userspace command."
+    }
+  },
+  "filesystem": {
+    "title": "Filesystem Layout",
+    "intro": "Noctua OS uses a hierarchical filesystem rooted at /. The primary storage is a FAT32 partition on the ATA disk (or HDD image). Virtual filesystems /proc and /dev are mounted by the kernel at boot.",
+    "hierarchy": "Directory Hierarchy",
+    "virtual": "Virtual Filesystems",
+    "proc": "/proc — Process Information",
+    "proc_desc1": "The /proc filesystem is a virtual filesystem created and managed by the kernel. It provides insight into kernel and system state:",
+    "proc_data": [
+      ["File", "Contents"],
+      ["/proc/cpuinfo", "CPU vendor string, brand string, feature flags (FPU, MMX, SSE, etc.)"],
+      ["/proc/meminfo", "Total physical memory, free pages, used heap, free heap, slab usage"],
+      ["/proc/uptime", "System uptime in seconds since boot"],
+      ["/proc/version", "Kernel version string"],
+      ["/proc/stat", "System statistics (number of tasks, context switches, etc.)"]
+    ],
+    "dev": "/dev — Device Filesystem",
+    "dev_desc1": "The /dev filesystem exposes kernel devices as files. Currently provides basic terminal and null devices.",
+    "dev_data": [
+      ["File", "Description"],
+      ["/dev/tty0", "Primary terminal device (console I/O)"],
+      ["/dev/null", "Null device (discards all written data)"]
+    ],
+    "hdd": "HDD Image Structure",
+    "hdd_desc1": "The HDD image is a 64MB FAT32 partition. At boot, the kernel mounts the FAT32 partition as the root filesystem. devfs_init() and procfs_init() then mount the virtual filesystems."
+  },
+  "config": {
+    "title": "Configuration Guide",
+    "intro": "Noctua OS provides several configuration mechanisms. While the system is minimal, users can manage accounts, view system state, and configure runtime behavior.",
+    "userManagement": "User Management",
+    "userManagement_desc": "Authentication is handled by the kernel which maintains a list of users, groups, and password hashes (djb2 variant). The default system has three accounts:",
+    "defaultUsers": [
+      ["Username", "UID", "GID", "Description"],
+      ["root", "0", "0", "Superuser (administrator)"],
+      ["admin", "1", "1", "Administrative user"],
+      ["user", "2", "2", "Regular user account"]
+    ],
+    "userCommands": "User Commands",
+    "loginFlow": "Login Flow",
+    "loginFlow_desc1": "On system boot, PID 1 runs /etc/rc (if present) then enters a loop launching /bin/login. The login process:",
+    "loginFlow_steps": [
+      "Displays a login banner",
+      "Prompts for username (input via gets())",
+      "Prompts for password (input via getpass(), no echo)",
+      "Calls auth_login() syscall for authentication",
+      "On success: spawns /bin/sh as the user",
+      "On failure: up to 3 attempts, then system halts"
+    ],
+    "network": "Network Configuration",
+    "network_desc1": "Networking is currently configured statically in the kernel. The default configuration:",
+    "network_data": [
+      ["Parameter", "Value"],
+      ["Interface", "eth0"],
+      ["IP Address", "10.0.2.15"],
+      ["Netmask", "255.255.255.0"],
+      ["Gateway", "10.0.2.1"],
+      ["MAC", "From RTL8139 device (auto-detected)"]
+    ],
+    "network_note": "These values are compatible with QEMU's default user-mode networking (-nic user). To change, edit kernel/core/main.c and rebuild.",
+    "sysInfo": "System Information",
+    "sysInfo_data": [
+      ["Command", "Source", "Information Displayed"],
+      ["uname", "/proc/version", "OS name, kernel version, architecture, hostname"],
+      ["uptime", "/proc/uptime", "System uptime in seconds"],
+      ["free", "/proc/meminfo", "Physical and heap memory usage"],
+      ["dmesg", "Kernel ring buffer", "Kernel log messages from boot"],
+      ["sysinfo", "Multiple /proc files + CPUID", "CPU, memory, kernel, user info"],
+      ["ps", "Kernel task list", "Active processes (PID, name, state, priority)"],
+      ["top", "/proc/stat", "Process table with states and priorities"]
+    ],
+    "debugConsole": "Kernel Debug Console",
+    "debugConsole_desc1": "The kernel debug console is accessible by pressing F12 in the kernel shell, or by running debug_con from userspace. Features:",
+    "debugConsole_items": ["Memory viewer at any physical or virtual address", "Register viewer (CPU register state)", "Breakpoints (set, clear, list kernel breakpoints)", "Task list (all kernel tasks with states and priorities)", "Stack trace dump for debugging"],
+    "initd": "Service Manager (initd)",
+    "initd_desc1": "The kernel includes a simple service manager with runlevels 0 through 6:",
+    "initd_data": [
+      ["Runlevel", "Description"],
+      ["0", "Halt / shutdown"],
+      ["1", "Single-user mode"],
+      ["2", "Multi-user mode (no network)"],
+      ["3", "Multi-user mode (with network)"],
+      ["4", "Reserved"],
+      ["5", "Full multi-user with display"],
+      ["6", "Reboot"]
+    ],
+    "initd_desc2": "Services are registered with initd_register_service() and can be started/stopped by runlevel. Currently registered services include: network, ata, and filesystem."
+  },
+  "syscalls": {
+    "title": "Syscall Reference",
+    "intro": "Noctua OS implements 51 system calls via the int 0x80 gate. Syscall number is passed in EAX, arguments in EBX, ECX, EDX, ESI, EDI. Return value is in EAX. Negative return values indicate errors (errno-style).",
+    "table": "Syscall Table",
+    "calling": "Calling Convention",
+    "calling_desc": "All syscalls use the same calling convention:",
+    "calling_items": [
+      "EAX = syscall number",
+      "EBX = arg1",
+      "ECX = arg2",
+      "EDX = arg3",
+      "ESI = arg4",
+      "EDI = arg5",
+      "Return value in EAX (negative = error)"
+    ],
+    "categories": {
+      "process": "Process Control",
+      "filesystem": "Filesystem",
+      "memory": "Memory",
+      "networking": "Networking",
+      "ipc": "IPC",
+      "auth": "Authentication",
+      "misc": "Miscellaneous"
+    },
+    "table_data": [
+      ["#", "Name", "Category", "Args", "Description"],
+      ["0", "yield", "Process", "none", "Yield the CPU to another task"],
+      ["1", "exit", "Process", "int code", "Terminate current process"],
+      ["2", "fork", "Process", "none", "Create child process (COW)"],
+      ["3", "execve", "Process", "const char *path, char *const argv[], char *const envp[]", "Replace process image"],
+      ["4", "waitpid", "Process", "pid_t pid, int *status, int options", "Wait for process change"],
+      ["5", "getpid", "Process", "none", "Return current PID"],
+      ["6", "getppid", "Process", "none", "Return parent PID"],
+      ["7", "kill", "Process", "pid_t pid, int sig", "Send signal"],
+      ["8", "signal", "Process", "int sig, void (*handler)(int)", "Set signal handler"],
+      ["9", "nice", "Process", "int inc", "Change priority"],
+      ["10", "brk", "Memory", "void *addr", "Set program break (heap end)"],
+      ["11", "mmap", "Memory", "void *addr, size_t len, int prot, int flags, int fd, off_t off", "Map memory"],
+      ["12", "munmap", "Memory", "void *addr, size_t len", "Unmap memory"],
+      ["13", "open", "Filesystem", "const char *path, int flags, ...", "Open a file"],
+      ["14", "close", "Filesystem", "int fd", "Close a file descriptor"],
+      ["15", "read", "Filesystem", "int fd, void *buf, size_t count", "Read from fd"],
+      ["16", "write", "Filesystem", "int fd, const void *buf, size_t count", "Write to fd"],
+      ["17", "lseek", "Filesystem", "int fd, off_t offset, int whence", "Seek in file"],
+      ["18", "stat", "Filesystem", "const char *path, struct stat *buf", "Get file status"],
+      ["19", "fstat", "Filesystem", "int fd, struct stat *buf", "Get fd status"],
+      ["20", "ioctl", "Filesystem", "int fd, unsigned long request, ...", "Device I/O control"],
+      ["21", "readdir", "Filesystem", "int fd, struct dirent *buf, int count", "Read directory entries"],
+      ["22", "mkdir", "Filesystem", "const char *path, mode_t mode", "Create directory"],
+      ["23", "unlink", "Filesystem", "const char *path", "Remove file"],
+      ["24", "rmdir", "Filesystem", "const char *path", "Remove directory"],
+      ["25", "mount", "Filesystem", "const char *source, const char *target, const char *fstype, int flags", "Mount filesystem"],
+      ["26", "umount", "Filesystem", "const char *target", "Unmount filesystem"],
+      ["27", "chdir", "Filesystem", "const char *path", "Change directory"],
+      ["28", "getcwd", "Filesystem", "char *buf, size_t size", "Get current directory"],
+      ["29", "dup2", "Filesystem", "int oldfd, int newfd", "Duplicate fd"],
+      ["30", "pipe", "Filesystem", "int pipefd[2]", "Create pipe"],
+      ["31", "socket", "Networking", "int domain, int type, int protocol", "Create socket"],
+      ["32", "bind", "Networking", "int sockfd, const struct sockaddr *addr, socklen_t addrlen", "Bind address"],
+      ["33", "listen", "Networking", "int sockfd, int backlog", "Listen for connections"],
+      ["34", "accept", "Networking", "int sockfd, struct sockaddr *addr, socklen_t *addrlen", "Accept connection"],
+      ["35", "connect", "Networking", "int sockfd, const struct sockaddr *addr, socklen_t addrlen", "Connect socket"],
+      ["36", "send", "Networking", "int sockfd, const void *buf, size_t len, int flags", "Send data"],
+      ["37", "recv", "Networking", "int sockfd, void *buf, size_t len, int flags", "Receive data"],
+      ["38", "shmget", "IPC", "key_t key, size_t size, int shmflg", "Get shared memory segment"],
+      ["39", "shmat", "IPC", "int shmid, const void *shmaddr, int shmflg", "Attach shared memory"],
+      ["40", "shmdt", "IPC", "const void *shmaddr", "Detach shared memory"],
+      ["41", "shmctl", "IPC", "int shmid, int cmd, struct shmid_ds *buf", "Shared memory control"],
+      ["42", "msgget", "IPC", "key_t key, int msgflg", "Get message queue"],
+      ["43", "msgsnd", "IPC", "int msqid, const void *msgp, size_t msgsz, int msgflg", "Send message"],
+      ["44", "msgrcv", "IPC", "int msqid, void *msgp, size_t msgsz, long msgtyp, int msgflg", "Receive message"],
+      ["45", "msgctl", "IPC", "int msqid, int cmd, struct msqid_ds *buf", "Message queue control"],
+      ["46", "login", "Auth", "const char *username, const char *password", "Authenticate user"],
+      ["47", "logout", "Auth", "none", "End authenticated session"],
+      ["48", "getuid", "Auth", "none", "Get current UID"],
+      ["49", "setuid", "Auth", "uid_t uid", "Set UID"],
+      ["50", "gethostname", "Misc", "char *name, size_t len", "Get hostname"]
+    ]
+  },
+  "credits": {
+    "title": "Credits",
+    "subtitle": "\"The wise owl\"",
+    "description": "A monolithic x86 32-bit operating system built from scratch. Kernel, drivers, filesystems, network stack, IPC, and userspace — all written in C and Assembly.",
+    "author": "Author",
+    "author_label": "Author Info",
+    "author_name": "Phùng Bá Tâm",
+    "author_bio": "Student at THPT Nguyễn Tất Thành — Ia Pa, Gia Lai",
+    "author_data": [
+      ["Name", "Phùng Bá Tâm"],
+      ["School", "THPT Nguyễn Tất Thành — Ia Pa, Gia Lai"],
+      ["Role", "Student / Developer"],
+      ["Project", "Noctua OS — Open source operating system"],
+      ["Architecture", "x86 32-bit (i386)"],
+      ["Language", "C (gnu99) + Assembly (NASM)"],
+      ["Build system", "GNU Make + GCC + LD"],
+      ["Status", "Active development"]
+    ],
+    "author_links": "Contact / Social",
+    "facebook": "Facebook",
+    "gmail": "Gmail",
+    "techStack": "Technical Stack",
+    "techCards": [
+      ["Compiler", "GCC with flags: -ffreestanding -m32 -nostdlib -O2"],
+      ["Assembler", "NASM (-f elf32) for boot code, ISR stubs, syscall gateway"],
+      ["Linker", "GNU LD (-m elf_i386) with custom link.ld script"],
+      ["Bootloader", "GRUB (multiboot protocol), bootable via ISO (grub-mkrescue)"],
+      ["Emulator", "QEMU (qemu-system-i386) with -nographic or VNC"],
+      ["Filesystem", "FAT32 on 64MB HDD image (partitioned with parted + mkfs.fat)"]
+    ],
+    "acknowledgments": "Acknowledgments",
+    "ack_data": [
+      ["Resource", "Purpose"],
+      ["OSDev.org Wiki", "Reference for x86 OS development, GDT, IDT, paging, drivers"],
+      ["Intel Manuals", "IA-32 architecture reference (Volume 3: System Programming)"],
+      ["Linux Kernel", "Inspiration for scheduler (CFS), slab allocator, VFS, initcall system"],
+      ["GRUB", "Multiboot-compatible bootloader"],
+      ["QEMU", "Full-system emulator for testing"],
+      ["GCC / Binutils", "Cross-compilation toolchain for i386"],
+      ["NASM", "Assembly language compiler"]
+    ],
+    "timeline": "Project Timeline",
+    "timeline_steps": [
+      ["Boot & Entry", "GRUB multiboot, boot.asm, protected mode setup, kmain()"],
+      ["Architecture", "GDT, IDT, ISR, IRQ, PIC, PIT, syscalls (int 0x80)"],
+      ["Memory", "Physical buddy allocator, x86 paging, kernel heap, slab cache"],
+      ["Processes", "Task creation, CFS scheduler, fork, execve, signals, IPC"],
+      ["Filesystem", "VFS layer, FAT32 driver, block cache, /proc, /dev"],
+      ["Drivers", "ATA PIO, PCI, PS/2 keyboard, serial, RTL8139 NIC, PIT, RTC"],
+      ["Network", "ARP, IP, ICMP, UDP, TCP, socket API"],
+      ["UI", "Framebuffer (VBE), terminal with scrollback, boot menu, font"],
+      ["Userspace", "Custom libc (crt0, syscall.S, stdio), 24 programs"],
+      ["Tools & Docs", "Build system, documentation, diagrams, website"]
+    ]
+  }
+}

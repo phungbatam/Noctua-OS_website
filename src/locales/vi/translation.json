@@ -1,0 +1,585 @@
+{
+  "lang": {
+    "en": "English",
+    "vi": "Tiếng Việt"
+  },
+  "sidebar": {
+    "section_start": "Bắt đầu",
+    "section_internals": "Hệ thống nội bộ",
+    "section_reference": "Tham khảo",
+    "section_about": "Về dự án",
+    "home": "Trang chủ",
+    "installation": "Cài đặt",
+    "buildGuide": "Hướng dẫn build",
+    "bootFlow": "Quy trình khởi động",
+    "subsystems": "Hệ thống con Kernel",
+    "drivers": "Trình điều khiển",
+    "commands": "Lệnh tham khảo",
+    "filesystem": "Cấu trúc tập tin",
+    "config": "Cấu hình",
+    "syscalls": "Syscall tham khảo",
+    "credits": "Tác giả"
+  },
+  "header": {
+    "monolithic": "Monolithic",
+    "arch": "x86 i386",
+    "titles": {
+      "/": "Tài liệu Noctua OS",
+      "/installation": "Hướng dẫn cài đặt",
+      "/build-guide": "Hướng dẫn build",
+      "/boot-flow": "Quy trình khởi động",
+      "/subsystems": "Hệ thống con Kernel",
+      "/drivers": "Trình điều khiển",
+      "/commands": "Lệnh tham khảo",
+      "/filesystem": "Cấu trúc tập tin",
+      "/config": "Hướng dẫn cấu hình",
+      "/syscalls": "Syscall tham khảo",
+      "/credits": "Tác giả"
+    }
+  },
+  "home": {
+    "title": "Noctua OS",
+    "subtitle": "Hệ điều hành monolithic x86 32-bit được xây dựng từ đầu.",
+    "subtitle_detail": "Với CFS scheduler, bộ nhớ ảo, ngăn xếp TCP/IP, nhiều hệ thống tập tin, IPC System V, giao diện framebuffer và 24 chương trình userspace.",
+    "specs": "Thông số kỹ thuật",
+    "specs_data": [
+      ["Kiến trúc", "x86 32-bit protected mode"],
+      ["Loại", "Monolithic kernel"],
+      ["Ngôn ngữ", "C (gnu99) + Assembly (NASM)"],
+      ["Bộ nhớ", "Phân trang (4KB), Buddy allocator"],
+      ["Bộ lập lịch", "CFS với vruntime"],
+      ["Hệ thống tập tin", "FAT32 (chính), EXT2, NTFS, Btrfs, ZFS"],
+      ["Mạng", "Ngăn xếp TCP/IP: ARP, IP, ICMP, UDP, TCP"],
+      ["IPC", "Bộ nhớ chia sẻ, Hàng đợi tin nhắn, Pipe, Tín hiệu"],
+      ["Hiển thị", "VBE framebuffer 640x400 32bpp"],
+      ["Bảng điều khiển", "VGA text + Serial (COM1, 115200 8N1)"],
+      ["Syscall", "51 syscall qua int 0x80"],
+      ["Userspace", "24 chương trình, custom libc"]
+    ],
+    "features": "Tính năng chính",
+    "features_data": [
+      ["Quản lý tiến trình", "CFS scheduler, fork, execve, waitpid, signals, nice"],
+      ["Quản lý bộ nhớ", "Buddy allocator, phân trang x86, kernel heap, slab cache, VM mỗi tiến trình"],
+      ["Hệ thống tập tin", "VFS với FAT32, /proc ảo, /dev devfs, block cache"],
+      ["Mạng", "Socket API, ARP/IP/ICMP/UDP/TCP, RTL8139 NIC driver"],
+      ["IPC", "System V Shared Memory, Message Queues, pipes, signals"],
+      ["Xác thực", "Người dùng, nhóm, băm mật khẩu (djb2), login/logout"],
+      ["Giao diện", "Framebuffer 640x400 32bpp, terminal với scrollback, boot menu"],
+      ["Trình điều khiển", "ATA PIO, AHCI, Partition (MBR/GPT), PCI, PS/2 bàn phím/chuột, serial, PIT, RTC, RTL8139"],
+      ["Gỡ lỗi", "Kernel debug console (F12), /proc, dmesg, klog"]
+    ],
+    "projectStructure": "Cấu trúc dự án"
+  },
+  "installation": {
+    "intro": "Noctua OS khởi động từ ISO có khả năng boot qua GRUB (multiboot). ISO chứa kernel binary và có thể dùng trong QEMU, ghi ra USB hoặc đĩa CD.",
+    "requirements": "Yêu cầu hệ thống",
+    "requirements_data": [
+      ["Thành phần", "Tối thiểu", "Khuyến nghị"],
+      ["CPU", "x86 32-bit (i586+)", "Pentium III trở lên"],
+      ["Bộ nhớ", "32 MB", "128 MB+"],
+      ["Lưu trữ", "64 MB (HDD image)", "512 MB+"],
+      ["Màn hình", "VGA (chế độ văn bản)", "VBE 640x400 32bpp"],
+      ["Khởi động", "GRUB + ISO (cdrom)", "GRUB + ISO (cdrom/USB)"]
+    ],
+    "building": "Build từ mã nguồn",
+    "building_desc": "Hệ thống build sử dụng GNU Make với trình biên dịch chéo i386-elf.",
+    "quickBuild": "Build nhanh",
+    "artifacts": "Sau khi build, các tệp sau được tạo ra:",
+    "artifacts_data": [
+      ["Tệp", "Mô tả"],
+      ["noctua.bin", "Kernel + userspace binary (multiboot)"],
+      ["noctua.iso", "ISO bootable (GRUB + kernel)"],
+      ["hdd.img", "64 MB FAT32 HDD image với chương trình userspace"]
+    ],
+    "qemu": "Chạy trong QEMU (Phát triển)",
+    "qemu_desc": "Makefile cung cấp nhiều target QEMU cho các mục đích khác nhau:",
+    "graphical": "Đồ họa (VGA)",
+    "graphical_desc": "ISO + HDD, cửa sổ đồ họa đầy đủ",
+    "headless": "Không đầu (Serial Console)",
+    "headless_desc": "Không cửa sổ, bảng điều khiển serial trong terminal",
+    "headless_note": "Gõ \"1\" + Enter tại boot menu",
+    "vnc": "Máy tính từ xa (VNC)",
+    "vnc_desc": "Đầu ra đồ họa qua VNC (:0)",
+    "vnc_note": "Kết nối: vncviewer localhost:0",
+    "debug": "Gỡ lỗi (QEMU + GDB)",
+    "debug_desc": "QEMU với -s -S, đợi GDB",
+    "debug_note": "Sau đó trong terminal khác: gdb -ex \"target remote localhost:1234\" -ex \"symbol-file noctua.bin\"",
+    "manual": "Lệnh QEMU thủ công",
+    "requires": "Yêu cầu:",
+    "physical": "Cài đặt lên thiết bị vật lý",
+    "usb": "USB Drive",
+    "usb_desc": "Ghi ISO trực tiếp vào USB (thay /dev/sdX bằng thiết bị của bạn):",
+    "usb_warn": "Ghi ISO vào USB (dữ liệu trên /dev/sdX sẽ bị mất!)",
+    "usb_boot": "Khởi động máy từ USB (có thể cần tắt Secure Boot / bật legacy boot).",
+    "cd": "CD/DVD",
+    "bootProcess": "Quy trình khởi động",
+    "boot_steps": [
+      ["BIOS/UEFI", "POST, chọn thiết bị khởi động (USB/CD/HDD)"],
+      ["GRUB", "Tải noctua.bin qua giao thức multiboot"],
+      ["Boot Menu", "Nhấn 1 qua serial hoặc Enter trên VGA để khởi động"],
+      ["Kernel Init", "GDT, IDT, bộ nhớ, scheduler, driver, filesystem, mạng"],
+      ["Đăng nhập", "Kernel spawn init → login → shell ($)"]
+    ],
+    "firstBoot": "Lần đầu khởi động",
+    "firstBoot_data": [
+      ["Giai đoạn", "Đầu ra"],
+      ["GRUB", "Grub loading, sau đó banner \"Noctua OS v1.0\""],
+      ["Boot Menu", "Nhấn phím để chọn tùy chọn"],
+      ["Kernel Init", "Log: serial init, GDT/IDT, bộ nhớ, driver"],
+      ["Hệ thống tập tin", "\"fat_init: mounted\" (FAT32 root)"],
+      ["Mạng", "\"rtl8139_init: eth0 MAC 52:54:00:12:34:56\""],
+      ["Đăng nhập", "Dấu nhắc \"Noctua OS login:\""]
+    ],
+    "betaNotice": "⚠ Bản dùng thử",
+    "betaNotice_desc": "Noctua OS hiện đang trong giai đoạn phát triển / thử nghiệm sớm. Đây là bản dựng thử nghiệm dành cho nhà phát triển và người đam mê. KHÔNG cài đặt trên máy sản xuất hoặc hệ thống quan trọng. Có thể xảy ra mất dữ liệu.",
+    "download": "Tải xuống ISO",
+    "download_desc": "Tệp ISO cài đặt hiện chưa có sẵn để tải xuống công khai.",
+    "download_status": "Trạng thái: Sẵn sàng — ISO đã có sẵn",
+    "download_note": "Bạn cũng có thể tự build ISO từ mã nguồn, hoặc tải bản dựng sẵn từ GitHub.",
+    "buildFromSource": "Hoặc build từ mã nguồn:",
+    "buildGuideLink": "Hướng dẫn Build",
+    "limitations": "Hạn chế đã biết",
+    "limitations_items": [
+      "Yêu cầu BIOS legacy (không hỗ trợ UEFI)",
+      "Mạng được cấu hình tĩnh (10.0.2.15 cho QEMU user-mode)",
+      "ATA PIO (không AHCI trên máy thật nếu không có SATA ở chế độ legacy)",
+      "Không có trình cài đặt — ảnh HDD phải được nạp sẵn chương trình userspace"
+    ]
+  },
+  "bootFlow": {
+    "title": "Quy trình khởi động",
+    "intro": "Quy trình khởi động của Noctua OS trải qua nhiều giai đoạn, từ lúc bật nguồn đến dấu nhắc đăng nhập.",
+    "diagram": "Sơ đồ quy trình khởi động",
+    "stage1": "Giai đoạn 1: BIOS / UEFI",
+    "stage1_desc": "Khi bật nguồn, CPU khởi động ở chế độ real tại 0xFFFFFFF0 (BIOS). BIOS thực hiện POST, khởi tạo phần cứng, và chọn thiết bị khởi động. Với Noctua OS, thiết bị khởi động là đĩa CD/DVD ISO9660 (hoặc USB giả lập CD-ROM).",
+    "stage2": "Giai đoạn 2: GRUB (Multiboot)",
+    "stage2_desc": "GRUB tải noctua.bin từ ISO vào bộ nhớ. GRUB chuyển sang chế độ protected và nhảy đến entry point của kernel (_start trong boot.asm) với EAX chứa số magic 0x2BADB002 và EBX trỏ đến cấu trúc multiboot info.",
+    "stage3": "Giai đoạn 3: Assembly Entry (boot.asm)",
+    "stage3_desc": "Entry point NASM thiết lập môi trường C tối thiểu: khởi tạo stack tạm, bật A20 gate, và gọi kmain().",
+    "stage4": "Giai đoạn 4: kmain() — Kernel Main",
+    "stage4_desc": "kmain() là entry point C trong kernel/core/main.c. Nó thực hiện khởi tạo theo thứ tự: serial console (log sớm), GDT, GDB stub, bộ nhớ vật lý (phân tích multiboot memory map, khởi tạo buddy allocator), phân trang x86, kernel heap + slab allocator, IDT (ISR, IRQ, syscall gate tại int 0x80), timer (PIT 100Hz), scheduler, ATA và PCI drivers, filesystem (FAT32 + VFS), mạng (ARP, IP, ICMP, UDP, TCP, socket API), bàn phím và PS/2, framebuffer và terminal, hệ thống auth, initd service manager, /proc và /dev filesystems.",
+    "stage5": "Giai đoạn 5: Init Process",
+    "stage5_desc": "Sau khi tất cả hệ thống con được khởi tạo, kmain() tạo task init (PID 1) chạy init_process_entry(). Vòng lặp này gọi /etc/rc nếu có, sau đó liên tục spawn /bin/login. Khi đăng nhập thành công, shell (/bin/sh) được spawn cho người dùng đã xác thực.",
+    "timing": "Thời gian khởi động",
+    "timing_data": [
+      ["Giai đoạn", "Thời gian", "Ghi chú"],
+      ["BIOS/UEFI", "1–5 giây", "POST, phát hiện phần cứng, chọn thiết bị khởi động"],
+      ["GRUB", "0.5–2 giây", "Tải noctua.bin từ ISO"],
+      ["boot.asm", "&lt;0.01 giây", "Assembly stub nhỏ"],
+      ["kmain serial init", "&lt;0.01 giây", "Serial sớm để gỡ lỗi"],
+      ["kmain GDT/IDT", "&lt;0.01 giây", "Bảng mô tả"],
+      ["kmain memory init", "0.02–0.1 giây", "Thiết lập page table và heap"],
+      ["kmain drivers", "0.1–0.5 giây", "ATA, PCI, bàn phím, RTL8139 probing"],
+      ["kmain filesystem", "0.01–0.1 giây", "FAT32 mount trên HDD"],
+      ["kmain networking", "0.05–0.2 giây", "ARP, IP, TCP stack init"],
+      ["init → login", "0.01–0.05 giây", "Spawn userspace init, login prompt"]
+    ],
+    "total": "Tổng cộng: khoảng 2–8 giây trong QEMU."
+  },
+  "subsystems": {
+    "title": "Hệ thống con Kernel",
+    "intro": "Noctua OS là kernel monolithic nơi tất cả hệ thống con chạy trong ring 0. Các hệ thống con chính được mô tả dưới đây.",
+    "arch": "Kiến trúc (arch)",
+    "arch_desc": "Lớp trừu tượng hóa phần cứng x86 cấp thấp: GDT với flat model và user segments, IDT với 256 entry bao gồm ISR, IRQ, và cổng syscall tại int 0x80, I/O port wrappers (inb/outb/inw/outw/inl/outl), phát hiện CPUID, TSS cho chuyển đổi đặc quyền.",
+    "core": "Core",
+    "core_desc": "Dịch vụ kernel trung tâm: kmain() — điều phối khởi tạo, syscall dispatcher (51 syscall), kernel shell với đầu vào serial, initd runlevel-based service manager, auth (người dùng/nhóm/mật khẩu), procfs virtual filesystem, device filesystem.",
+    "drivers": "Trình điều khiển",
+    "drivers_desc": "Trình điều khiển phần cứng: ATA PIO (đọc/ghi sector), AHCI (SATA), Partition (MBR/GPT reader), PCI bus scanner, PS/2 bàn phím/chuột, serial (COM1, 115200 baud), PIT (100Hz timer), RTC (CMOS clock), RTL8139 (10/100 Mbps NIC), audio (PC speaker).",
+    "fs": "Hệ thống tập tin",
+    "fs_desc": "Ngăn xếp hệ thống tập tin: Virtual File System (VFS) với inode và thao tác tệp, FAT32 (đọc/ghi đầy đủ, hỗ trợ tên dài), EXT2 (đọc/ghi), NTFS (chỉ đọc), Btrfs (chỉ đọc), ZFS (chỉ đọc), block cache với LRU, directory entry cache.",
+    "ipc": "IPC",
+    "ipc_desc": "Giao tiếp liên tiến trình: System V Shared Memory (shmget, shmat, shmdt, shmctl), System V Message Queues (msgget, msgsnd, msgrcv, msgctl), Pipes (pipe, read, write), Signals (kill, signal handlers cho SIGKILL, SIGTERM, SIGUSR1, SIGUSR2).",
+    "lib": "Thư viện",
+    "lib_desc": "Thư viện tiện ích kernel: string.h (memcpy, memset, strcpy...), vsprintf (snprintf, sprintf, vfprintf), printk logging với mức ưu tiên, red-black tree (rbtree.h) cho scheduler và cache, CRC32, hàm băm, kpanic.",
+    "mm": "Quản lý bộ nhớ",
+    "mm_desc": "Bộ nhớ vật lý: buddy allocator (danh sách tự do lũy thừa 2, O(log n) cấp phát), contiguous block allocator, slab cache cho object nhỏ (task struct, inode...)",
+    "mm_vm": "Bộ nhớ ảo: phân trang x86 với trang 4KB, ánh xạ page table đệ quy, không gian địa chỉ mỗi tiến trình, demand paging, xử lý lỗi trang, copy-on-write cho fork(). Stack guard pages, mmap/munmap system calls.",
+    "net": "Mạng",
+    "net_desc": "Ngăn xếp mạng: ARP (phân giải địa chỉ IPv4), IP (định tuyến, phân mảnh), ICMP (ping echo/reply), UDP (datagram không kết nối), TCP (luồng hướng kết nối với truyền lại và cửa sổ trượt), Socket API (socket, bind, listen, accept, connect, send, recv).",
+    "proc": "Quản lý tiến trình",
+    "proc_desc": "CFS (Completely Fair Scheduler) dùng red-black tree với vruntime, tickless idle, trạng thái tiến trình (RUNNING, SLEEPING, WAITING, STOPPED, ZOMBIE), fork() với COW, execve() với ELF loader, nice/renice, waitpid(), PID allocation với bitmap.",
+    "ui": "Giao diện",
+    "ui_desc": "Chuyển đổi chế độ VBE framebuffer (640x400 32bpp), terminal với bộ đệm scrollback, ngắt dòng, hỗ trợ màu sắc, boot menu, font PSF tích hợp, hiển thị con trỏ."
+  },
+  "drivers": {
+    "title": "Trình điều khiển",
+    "intro": "Noctua OS bao gồm trình điều khiển phần cứng cho PC x86 điển hình. Tất cả driver chạy ở chế độ kernel (ring 0) và giao tiếp với phần cứng qua port I/O, MMIO, hoặc PCI configuration space.",
+    "summary": "Tổng quan driver",
+    "summary_data": [
+      ["Driver", "Loại", "Mô tả"],
+      ["ATA PIO", "Lưu trữ", "ATA song song đọc/ghi qua PIO trên kênh primary và secondary"],
+      ["AHCI", "Lưu trữ", "Advanced Host Controller Interface cho SATA"],
+      ["Partition", "Lưu trữ", "MBR và GPT partition table reader"],
+      ["PCI", "Bus", "PCI configuration space scanner, BAR enumeration"],
+      ["PS/2 Keyboard", "Đầu vào", "8042 controller, scancode set 1, shift/ctrl/alt modifiers"],
+      ["PS/2 Mouse", "Đầu vào", "8042 auxiliary device, chuyển động tương đối, scroll wheel"],
+      ["Serial", "Char", "COM1 (0x3F8) 16550 UART, 115200 baud 8N1, polled + interrupt"],
+      ["PIT", "Timer", "8253 PIT tại 100Hz cho scheduler ticks"],
+      ["RTC", "Timer", "CMOS RTC cho thời gian thực"],
+      ["RTL8139", "Mạng", "Realtek 8139 10/100 Ethernet, PCI, PIO + interrupt, 4 TX descriptors + RX ring"],
+      ["PC Speaker", "Âm thanh", "8253/8255 PC speaker beeper, tạo âm đơn giản"]
+    ],
+    "ata": "ATA PIO Driver",
+    "ata_desc": "ATA PIO driver quản lý tối đa 4 ổ đĩa trên kênh primary/secondary. Nó định danh thiết bị qua lệnh IDENTIFY, đọc/ghi sector bằng PIO (28-bit LBA), và cung cấp giao diện block device cho lớp filesystem.",
+    "rtl8139": "RTL8139 NIC Driver",
+    "rtl8139_desc": "RTL8139 driver điều khiển Realtek 8139 Fast Ethernet controller. Nó dùng PCI BAR I/O space, cấu hình 4 TX descriptors và bộ đệm RX ring 64KB, xử lý truyền/nhận gói tin qua ngắt, và triển khai PHY tối thiểu cho link status.",
+    "ps2": "PS/2 Bàn phím & Chuột",
+    "ps2_desc": "PS/2 controller driver quản lý cả bàn phím (cổng 0x60/0x64) và chuột auxiliary. Nó dùng scancode set 1 và dịch sang ASCII qua bảng tra cứu. Chuột báo cáo chuyển động tương đối và trạng thái nút."
+  },
+  "commands": {
+    "title": "Lệnh tham khảo",
+    "intro": "Trang này liệt kê tất cả lệnh userspace trong Noctua OS. Các lệnh nằm trong /bin/ và là ELF32 tĩnh. Shell (/bin/sh) tìm trong /bin và /system khi thực thi lệnh ngoài.",
+    "searchPlaceholder": "Tìm kiếm lệnh...",
+    "noResults": "Không tìm thấy lệnh nào phù hợp.",
+    "back": "Quay lại danh sách lệnh",
+    "details": "Chi tiết lệnh",
+    "shellBuiltins": "Lệnh Shell tích hợp",
+    "fileCmds": "Lệnh tập tin",
+    "systemCmds": "Lệnh hệ thống",
+    "authCmds": "Lệnh xác thực",
+    "debug": "Gỡ lỗi",
+    "cd": {
+      "name": "cd — đổi thư mục làm việc",
+      "synopsis": "cd [dir]",
+      "desc": "Đổi thư mục hiện tại sang dir. Không có đối số, chuyển đến /."
+    },
+    "exit": {
+      "name": "exit — thoát shell",
+      "synopsis": "exit [code]",
+      "desc": "Thoát phiên shell hiện tại với mã thoát tùy chọn (mặc định 0)."
+    },
+    "help": {
+      "name": "help — hiển thị trợ giúp",
+      "synopsis": "help [command]",
+      "desc": "Hiển thị thông tin sử dụng cho lệnh tích hợp hoặc trợ giúp chung."
+    },
+    "echo": {
+      "name": "echo — hiển thị dòng văn bản",
+      "synopsis": "echo [chuỗi ...]",
+      "desc": "In các đối số ra đầu ra chuẩn, cách nhau bằng dấu cách, kết thúc bằng xuống dòng."
+    },
+    "clear": {
+      "name": "clear — xóa màn hình terminal",
+      "synopsis": "clear",
+      "desc": "Xóa màn hình terminal và đặt lại con trỏ về góc trên bên trái."
+    },
+    "ls": {
+      "name": "ls — liệt kê nội dung thư mục",
+      "synopsis": "ls [đường_dẫn...]",
+      "desc": "Liệt kê nội dung của mỗi thư mục hoặc tệp. Không có đối số, liệt kê thư mục hiện tại.",
+      "exit": "0 nếu thành công, 1 nếu lỗi."
+    },
+    "cat": {
+      "name": "cat — nối và hiển thị tệp",
+      "synopsis": "cat [tệp...]",
+      "desc": "Đọc từng tệp theo thứ tự và ghi ra đầu ra chuẩn."
+    },
+    "mkdir": {
+      "name": "mkdir — tạo thư mục",
+      "synopsis": "mkdir thư_mục",
+      "desc": "Tạo một thư mục rỗng mới tại đường dẫn đã cho."
+    },
+    "rm": {
+      "name": "rm — xóa tệp",
+      "synopsis": "rm tệp",
+      "desc": "Xóa tệp đã cho khỏi hệ thống tập tin."
+    },
+    "ps": {
+      "name": "ps — báo cáo trạng thái tiến trình",
+      "synopsis": "ps",
+      "desc": "Hiển thị thông tin về tiến trình đang hoạt động: PID, tên, trạng thái, độ ưu tiên."
+    },
+    "top": {
+      "name": "top — hiển thị tiến trình hệ thống",
+      "synopsis": "top",
+      "desc": "Đọc và hiển thị thông tin tiến trình từ /proc. Hiển thị PID, tên, trạng thái và độ ưu tiên dạng bảng."
+    },
+    "killall": {
+      "name": "killall — kết thúc tiến trình theo tên",
+      "synopsis": "killall tên",
+      "desc": "Gửi SIGKILL đến tất cả tiến trình có tên khớp."
+    },
+    "uname": {
+      "name": "uname — in thông tin hệ thống",
+      "synopsis": "uname",
+      "desc": "Hiển thị thông tin hệ thống: tên OS, phiên bản kernel, kiến trúc và hostname."
+    },
+    "uptime": {
+      "name": "uptime — hiển thị thời gian hoạt động",
+      "synopsis": "uptime",
+      "desc": "Hiển thị thời gian hệ thống đã chạy từ khi khởi động, tính bằng giây."
+    },
+    "free": {
+      "name": "free — hiển thị bộ nhớ",
+      "synopsis": "free",
+      "desc": "Hiển thị bộ nhớ tổng, đã dùng và trống (vật lý + kernel heap) từ /proc/meminfo."
+    },
+    "dmesg": {
+      "name": "dmesg — in bộ đệm log kernel",
+      "synopsis": "dmesg",
+      "desc": "Hiển thị thông báo bộ đệm vòng kernel (printk/klog). Hữu ích để gỡ lỗi khởi động."
+    },
+    "sysinfo": {
+      "name": "sysinfo — hiển thị thông tin hệ thống chi tiết",
+      "synopsis": "sysinfo",
+      "desc": "Hiển thị thông tin chi tiết: CPU vendor, brand, tổng bộ nhớ, phiên bản kernel, uptime và người dùng hiện tại."
+    },
+    "reboot": {
+      "name": "reboot — khởi động lại hệ thống",
+      "synopsis": "reboot",
+      "desc": "Khởi động lại máy ngay lập tức bằng cách gửi 0xFE đến PS/2 controller."
+    },
+    "login": {
+      "name": "login — bắt đầu phiên trên hệ thống",
+      "synopsis": "login",
+      "desc": "Yêu cầu tên người dùng và mật khẩu. Sau 3 lần thất bại, hệ thống dừng. Khi thành công, tạo shell. Được quản lý bởi /bin/init trong vòng lặp."
+    },
+    "su": {
+      "name": "su — thay đổi người dùng",
+      "synopsis": "su [người_dùng]",
+      "desc": "Xác thực với tư cách người dùng đã cho (yêu cầu mật khẩu) và tạo shell. Không có đối số, mặc định là root."
+    },
+    "useradd": {
+      "name": "useradd — tạo người dùng mới",
+      "synopsis": "useradd tên_người_dùng",
+      "desc": "Tạo tài khoản người dùng mới. Người dùng sẽ được yêu cầu đặt mật khẩu."
+    },
+    "passwd": {
+      "name": "passwd — đổi mật khẩu",
+      "synopsis": "passwd [người_dùng]",
+      "desc": "Đổi mật khẩu cho người dùng đã cho (hoặc người dùng hiện tại nếu không có đối số). Yêu cầu mật khẩu hiện tại rồi mật khẩu mới."
+    },
+    "id": {
+      "name": "id — hiển thị định danh người dùng",
+      "synopsis": "id",
+      "desc": "Hiển thị tên người dùng, UID, GID và tư cách thành viên nhóm hiện tại."
+    },
+    "debug_con": {
+      "name": "debug_con — vào bảng điều khiển gỡ lỗi kernel",
+      "synopsis": "debug_con (hoặc nhấn F12 trong kernel shell)",
+      "desc1": "Chuyển sang bảng điều khiển gỡ lỗi kernel-mode. Cung cấp:",
+      "desc_items": ["Trình xem bộ nhớ — kiểm tra địa chỉ vật lý/ảo bất kỳ", "Trình xem thanh ghi — xem trạng thái CPU", "Quản lý breakpoint — đặt/xóa/liệt kê breakpoint", "Danh sách task — xem tất cả task và trạng thái", "Stack trace — đổ call stack hiện tại"],
+      "note": "Đây là tính năng kernel-mode có thể truy cập từ kernel shell (F12) hoặc lệnh debug_con userspace."
+    }
+  },
+  "filesystem": {
+    "title": "Cấu trúc tập tin",
+    "intro": "Noctua OS dùng hệ thống tập tin phân cấp với gốc tại /. Bộ nhớ chính là phân vùng FAT32 trên đĩa ATA (hoặc HDD image). Hệ thống tập tin ảo /proc và /dev được kernel mount khi khởi động.",
+    "hierarchy": "Cấu trúc thư mục",
+    "virtual": "Hệ thống tập tin ảo",
+    "proc": "/proc — Thông tin tiến trình",
+    "proc_desc1": "/proc là hệ thống tập tin ảo được kernel tạo và quản lý. Nó cung cấp thông tin về kernel và trạng thái hệ thống:",
+    "proc_data": [
+      ["Tệp", "Nội dung"],
+      ["/proc/cpuinfo", "CPU vendor, brand, cờ tính năng (FPU, MMX, SSE, ...)"],
+      ["/proc/meminfo", "Bộ nhớ vật lý tổng, trang trống, heap đã dùng, heap trống, slab usage"],
+      ["/proc/uptime", "Thời gian hoạt động từ lúc khởi động (giây)"],
+      ["/proc/version", "Chuỗi phiên bản kernel"],
+      ["/proc/stat", "Thống kê hệ thống (số task, context switches, ...)"]
+    ],
+    "dev": "/dev — Hệ thống tập tin thiết bị",
+    "dev_desc1": "/dev hiển thị thiết bị kernel dưới dạng tệp. Hiện cung cấp terminal và null device cơ bản.",
+    "dev_data": [
+      ["Tệp", "Mô tả"],
+      ["/dev/tty0", "Thiết bị terminal chính (console I/O)"],
+      ["/dev/null", "Thiết bị null (hủy dữ liệu ghi vào)"]
+    ],
+    "hdd": "Cấu trúc HDD Image",
+    "hdd_desc1": "HDD image là phân vùng FAT32 64MB. Khi khởi động, kernel mount phân vùng FAT32 làm root filesystem. devfs_init() và procfs_init() sau đó mount các hệ thống tập tin ảo."
+  },
+  "config": {
+    "title": "Hướng dẫn cấu hình",
+    "intro": "Noctua OS cung cấp một số cơ chế cấu hình. Người dùng có thể quản lý tài khoản, xem trạng thái hệ thống và cấu hình hành vi runtime.",
+    "userManagement": "Quản lý người dùng",
+    "userManagement_desc": "Xác thực được xử lý bởi kernel, duy trì danh sách người dùng, nhóm và băm mật khẩu (djb2). Hệ thống mặc định có ba tài khoản:",
+    "defaultUsers": [
+      ["Tên", "UID", "GID", "Mô tả"],
+      ["root", "0", "0", "Superuser (quản trị)"],
+      ["admin", "1", "1", "Người dùng quản trị"],
+      ["user", "2", "2", "Tài khoản người dùng thông thường"]
+    ],
+    "userCommands": "Lệnh người dùng",
+    "loginFlow": "Luồng đăng nhập",
+    "loginFlow_desc1": "Khi khởi động hệ thống, PID 1 chạy /etc/rc (nếu có) sau đó vào vòng lặp khởi chạy /bin/login. Quy trình đăng nhập:",
+    "loginFlow_steps": [
+      "Hiển thị banner đăng nhập",
+      "Yêu cầu tên người dùng (nhập qua gets())",
+      "Yêu cầu mật khẩu (nhập qua getpass(), không hiển thị)",
+      "Gọi syscall auth_login() để xác thực",
+      "Thành công: tạo /bin/sh cho người dùng",
+      "Thất bại: tối đa 3 lần, sau đó hệ thống dừng"
+    ],
+    "network": "Cấu hình mạng",
+    "network_desc1": "Mạng hiện được cấu hình tĩnh trong kernel. Cấu hình mặc định:",
+    "network_data": [
+      ["Tham số", "Giá trị"],
+      ["Giao diện", "eth0"],
+      ["Địa chỉ IP", "10.0.2.15"],
+      ["Mặt nạ", "255.255.255.0"],
+      ["Gateway", "10.0.2.1"],
+      ["MAC", "Từ RTL8139 (tự động phát hiện)"]
+    ],
+    "network_note": "Các giá trị này tương thích với QEMU user-mode networking mặc định (-nic user). Để thay đổi, sửa kernel/core/main.c và build lại.",
+    "sysInfo": "Thông tin hệ thống",
+    "sysInfo_data": [
+      ["Lệnh", "Nguồn", "Thông tin hiển thị"],
+      ["uname", "/proc/version", "Tên OS, phiên bản kernel, kiến trúc, hostname"],
+      ["uptime", "/proc/uptime", "Thời gian hoạt động (giây)"],
+      ["free", "/proc/meminfo", "Bộ nhớ vật lý và heap"],
+      ["dmesg", "Bộ đệm vòng kernel", "Log kernel từ khi khởi động"],
+      ["sysinfo", "Nhiều tệp /proc + CPUID", "CPU, bộ nhớ, kernel, người dùng"],
+      ["ps", "Danh sách task kernel", "Tiến trình (PID, tên, trạng thái, độ ưu tiên)"],
+      ["top", "/proc/stat", "Bảng tiến trình với trạng thái và độ ưu tiên"]
+    ],
+    "debugConsole": "Bảng điều khiển gỡ lỗi kernel",
+    "debugConsole_desc1": "Bảng điều khiển gỡ lỗi kernel có thể truy cập bằng cách nhấn F12 trong kernel shell, hoặc chạy debug_con từ userspace. Tính năng:",
+    "debugConsole_items": ["Trình xem bộ nhớ tại bất kỳ địa chỉ vật lý/ảo nào", "Trình xem thanh ghi (trạng thái CPU)", "Breakpoint (đặt, xóa, liệt kê breakpoint kernel)", "Danh sách task (tất cả task kernel với trạng thái và độ ưu tiên)", "Stack trace dump để gỡ lỗi"],
+    "initd": "Trình quản lý dịch vụ (initd)",
+    "initd_desc1": "Kernel bao gồm trình quản lý dịch vụ đơn giản với runlevel 0 đến 6:",
+    "initd_data": [
+      ["Runlevel", "Mô tả"],
+      ["0", "Tắt / shutdown"],
+      ["1", "Chế độ đơn người dùng"],
+      ["2", "Đa người dùng (không mạng)"],
+      ["3", "Đa người dùng (có mạng)"],
+      ["4", "Dự phòng"],
+      ["5", "Đa người dùng đầy đủ với màn hình"],
+      ["6", "Khởi động lại"]
+    ],
+    "initd_desc2": "Dịch vụ được đăng ký với initd_register_service() và có thể bắt đầu/dừng theo runlevel. Dịch vụ hiện đã đăng ký: network, ata, và filesystem."
+  },
+  "syscalls": {
+    "title": "Syscall tham khảo",
+    "intro": "Noctua OS triển khai 51 system call qua cổng int 0x80. Số syscall được truyền trong EAX, đối số trong EBX, ECX, EDX, ESI, EDI. Giá trị trả về trong EAX. Giá trị âm chỉ lỗi (kiểu errno).",
+    "table": "Bảng Syscall",
+    "calling": "Quy ước gọi",
+    "calling_desc": "Tất cả syscall dùng cùng quy ước gọi:",
+    "calling_items": [
+      "EAX = số syscall",
+      "EBX = đối số 1",
+      "ECX = đối số 2",
+      "EDX = đối số 3",
+      "ESI = đối số 4",
+      "EDI = đối số 5",
+      "Giá trị trả về trong EAX (âm = lỗi)"
+    ],
+    "categories": {
+      "process": "Điều khiển tiến trình",
+      "filesystem": "Hệ thống tập tin",
+      "memory": "Bộ nhớ",
+      "networking": "Mạng",
+      "ipc": "IPC",
+      "auth": "Xác thực",
+      "misc": "Khác"
+    },
+    "table_data": [
+      ["#", "Tên", "Loại", "Đối số", "Mô tả"],
+      ["0", "yield", "Tiến trình", "không", "Nhường CPU cho task khác"],
+      ["1", "exit", "Tiến trình", "int code", "Kết thúc tiến trình hiện tại"],
+      ["2", "fork", "Tiến trình", "không", "Tạo tiến trình con (COW)"],
+      ["3", "execve", "Tiến trình", "const char *path, char *const argv[], char *const envp[]", "Thay thế image tiến trình"],
+      ["4", "waitpid", "Tiến trình", "pid_t pid, int *status, int options", "Đợi thay đổi tiến trình"],
+      ["5", "getpid", "Tiến trình", "không", "Trả về PID hiện tại"],
+      ["6", "getppid", "Tiến trình", "không", "Trả về PID cha"],
+      ["7", "kill", "Tiến trình", "pid_t pid, int sig", "Gửi tín hiệu"],
+      ["8", "signal", "Tiến trình", "int sig, void (*handler)(int)", "Đặt xử lý tín hiệu"],
+      ["9", "nice", "Tiến trình", "int inc", "Thay đổi độ ưu tiên"],
+      ["10", "brk", "Bộ nhớ", "void *addr", "Đặt program break (cuối heap)"],
+      ["11", "mmap", "Bộ nhớ", "void *addr, size_t len, int prot, int flags, int fd, off_t off", "Ánh xạ bộ nhớ"],
+      ["12", "munmap", "Bộ nhớ", "void *addr, size_t len", "Hủy ánh xạ bộ nhớ"],
+      ["13", "open", "Tập tin", "const char *path, int flags, ...", "Mở tệp"],
+      ["14", "close", "Tập tin", "int fd", "Đóng bộ mô tả tệp"],
+      ["15", "read", "Tập tin", "int fd, void *buf, size_t count", "Đọc từ fd"],
+      ["16", "write", "Tập tin", "int fd, const void *buf, size_t count", "Ghi vào fd"],
+      ["17", "lseek", "Tập tin", "int fd, off_t offset, int whence", "Tìm trong tệp"],
+      ["18", "stat", "Tập tin", "const char *path, struct stat *buf", "Lấy trạng thái tệp"],
+      ["19", "fstat", "Tập tin", "int fd, struct stat *buf", "Lấy trạng thái fd"],
+      ["20", "ioctl", "Tập tin", "int fd, unsigned long request, ...", "Điều khiển I/O thiết bị"],
+      ["21", "readdir", "Tập tin", "int fd, struct dirent *buf, int count", "Đọc mục thư mục"],
+      ["22", "mkdir", "Tập tin", "const char *path, mode_t mode", "Tạo thư mục"],
+      ["23", "unlink", "Tập tin", "const char *path", "Xóa tệp"],
+      ["24", "rmdir", "Tập tin", "const char *path", "Xóa thư mục"],
+      ["25", "mount", "Tập tin", "const char *source, const char *target, const char *fstype, int flags", "Mount filesystem"],
+      ["26", "umount", "Tập tin", "const char *target", "Unmount filesystem"],
+      ["27", "chdir", "Tập tin", "const char *path", "Đổi thư mục"],
+      ["28", "getcwd", "Tập tin", "char *buf, size_t size", "Lấy thư mục hiện tại"],
+      ["29", "dup2", "Tập tin", "int oldfd, int newfd", "Nhân đôi fd"],
+      ["30", "pipe", "Tập tin", "int pipefd[2]", "Tạo pipe"],
+      ["31", "socket", "Mạng", "int domain, int type, int protocol", "Tạo socket"],
+      ["32", "bind", "Mạng", "int sockfd, const struct sockaddr *addr, socklen_t addrlen", "Gán địa chỉ"],
+      ["33", "listen", "Mạng", "int sockfd, int backlog", "Lắng nghe kết nối"],
+      ["34", "accept", "Mạng", "int sockfd, struct sockaddr *addr, socklen_t *addrlen", "Chấp nhận kết nối"],
+      ["35", "connect", "Mạng", "int sockfd, const struct sockaddr *addr, socklen_t addrlen", "Kết nối socket"],
+      ["36", "send", "Mạng", "int sockfd, const void *buf, size_t len, int flags", "Gửi dữ liệu"],
+      ["37", "recv", "Mạng", "int sockfd, void *buf, size_t len, int flags", "Nhận dữ liệu"],
+      ["38", "shmget", "IPC", "key_t key, size_t size, int shmflg", "Lấy segment bộ nhớ chia sẻ"],
+      ["39", "shmat", "IPC", "int shmid, const void *shmaddr, int shmflg", "Đính kèm bộ nhớ chia sẻ"],
+      ["40", "shmdt", "IPC", "const void *shmaddr", "Tách bộ nhớ chia sẻ"],
+      ["41", "shmctl", "IPC", "int shmid, int cmd, struct shmid_ds *buf", "Điều khiển bộ nhớ chia sẻ"],
+      ["42", "msgget", "IPC", "key_t key, int msgflg", "Lấy hàng đợi tin nhắn"],
+      ["43", "msgsnd", "IPC", "int msqid, const void *msgp, size_t msgsz, int msgflg", "Gửi tin nhắn"],
+      ["44", "msgrcv", "IPC", "int msqid, void *msgp, size_t msgsz, long msgtyp, int msgflg", "Nhận tin nhắn"],
+      ["45", "msgctl", "IPC", "int msqid, int cmd, struct msqid_ds *buf", "Điều khiển hàng đợi tin nhắn"],
+      ["46", "login", "Xác thực", "const char *username, const char *password", "Xác thực người dùng"],
+      ["47", "logout", "Xác thực", "không", "Kết thúc phiên xác thực"],
+      ["48", "getuid", "Xác thực", "không", "Lấy UID hiện tại"],
+      ["49", "setuid", "Xác thực", "uid_t uid", "Đặt UID"],
+      ["50", "gethostname", "Khác", "char *name, size_t len", "Lấy hostname"]
+    ]
+  },
+  "credits": {
+    "title": "Tác giả",
+    "subtitle": "\"Cú thông thái\"",
+    "description": "Hệ điều hành monolithic x86 32-bit được xây dựng từ đầu. Kernel, driver, filesystem, ngăn xếp mạng, IPC và userspace — tất cả viết bằng C và Assembly.",
+    "author": "Tác giả",
+    "author_label": "Thông tin tác giả",
+    "author_name": "Phùng Bá Tâm",
+    "author_bio": "Học sinh trường THPT Nguyễn Tất Thành — Ia Pa, Gia Lai",
+    "author_data": [
+      ["Tên", "Phùng Bá Tâm"],
+      ["Trường", "THPT Nguyễn Tất Thành — Ia Pa, Gia Lai"],
+      ["Vai trò", "Học sinh / Lập trình viên"],
+      ["Dự án", "Noctua OS — Hệ điều hành mã nguồn mở"],
+      ["Kiến trúc", "x86 32-bit (i386)"],
+      ["Ngôn ngữ", "C (gnu99) + Assembly (NASM)"],
+      ["Hệ thống build", "GNU Make + GCC + LD"],
+      ["Trạng thái", "Đang phát triển"]
+    ],
+    "author_links": "Liên hệ / Mạng xã hội",
+    "facebook": "Facebook",
+    "gmail": "Gmail",
+    "techStack": "Công nghệ sử dụng",
+    "techCards": [
+      ["Trình biên dịch", "GCC với cờ: -ffreestanding -m32 -nostdlib -O2"],
+      ["Hợp ngữ", "NASM (-f elf32) cho boot code, ISR stubs, syscall gateway"],
+      ["Trình liên kết", "GNU LD (-m elf_i386) với script link.ld tùy chỉnh"],
+      ["Bootloader", "GRUB (multiboot), khởi động qua ISO (grub-mkrescue)"],
+      ["Giả lập", "QEMU (qemu-system-i386) với -nographic hoặc VNC"],
+      ["Hệ thống tập tin", "FAT32 trên ảnh HDD 64MB (phân vùng với parted + mkfs.fat)"]
+    ],
+    "acknowledgments": "Lời cảm ơn",
+    "ack_data": [
+      ["Tài nguyên", "Mục đích"],
+      ["OSDev.org Wiki", "Tham khảo phát triển OS x86, GDT, IDT, phân trang, driver"],
+      ["Intel Manuals", "Tài liệu tham khảo kiến trúc IA-32 (Tập 3: System Programming)"],
+      ["Linux Kernel", "Cảm hứng cho scheduler (CFS), slab allocator, VFS, initcall"],
+      ["GRUB", "Bootloader tương thích Multiboot"],
+      ["QEMU", "Trình giả lập toàn hệ thống để kiểm thử"],
+      ["GCC / Binutils", "Chuỗi công cụ biên dịch chéo cho i386"],
+      ["NASM", "Trình biên dịch hợp ngữ"]
+    ],
+    "timeline": "Dòng thời gian dự án",
+    "timeline_steps": [
+      ["Boot & Entry", "GRUB multiboot, boot.asm, protected mode, kmain()"],
+      ["Kiến trúc", "GDT, IDT, ISR, IRQ, PIC, PIT, syscall (int 0x80)"],
+      ["Bộ nhớ", "Buddy allocator, phân trang x86, kernel heap, slab cache"],
+      ["Tiến trình", "Tạo task, CFS scheduler, fork, execve, signals, IPC"],
+      ["Hệ thống tập tin", "VFS, FAT32 driver, block cache, /proc, /dev"],
+      ["Trình điều khiển", "ATA PIO, PCI, PS/2 bàn phím, serial, RTL8139 NIC, PIT, RTC"],
+      ["Mạng", "ARP, IP, ICMP, UDP, TCP, socket API"],
+      ["Giao diện", "Framebuffer (VBE), terminal với scrollback, boot menu, font"],
+      ["Userspace", "Custom libc (crt0, syscall.S, stdio), 24 chương trình"],
+      ["Công cụ & Tài liệu", "Hệ thống build, tài liệu, sơ đồ, website"]
+    ]
+  }
+}

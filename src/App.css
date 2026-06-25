@@ -1,0 +1,339 @@
+.app-layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+.main-area {
+  flex: 1;
+  margin-left: var(--sidebar-width);
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.content {
+  flex: 1;
+  padding: 32px 48px;
+  max-width: 960px;
+  width: 100%;
+}
+
+@media (max-width: 768px) {
+  .sidebar { display: none; }
+  .main-area { margin-left: 0; }
+  .content { padding: 16px 20px; }
+}
+
+/* Card component */
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 20px;
+  margin: 16px 0;
+}
+.card h3 { margin-top: 0; }
+
+/* Badge */
+.badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 0.8em;
+  font-weight: 600;
+}
+.badge-kernel { background: #1a3a6a; color: #5a9cff; }
+.badge-user  { background: #1a4a2a; color: #44cc44; }
+.badge-driver { background: #4a3a10; color: #ccaa00; }
+.badge-arch   { background: #4a1a1a; color: #cc6666; }
+
+/* Feature grid */
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 16px;
+  margin: 16px 0;
+}
+.feature-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 16px;
+  transition: border-color 0.2s;
+}
+.feature-card:hover { border-color: var(--accent); }
+.feature-card h4 { margin: 0 0 8px 0; color: var(--accent); }
+.feature-card p { margin: 0; font-size: 0.9em; color: var(--text-secondary); }
+
+/* Step list */
+.step-list { list-style: none; padding: 0; }
+.step-list li {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px 16px;
+  margin: 8px 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.step-num {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.85em;
+  flex-shrink: 0;
+}
+
+/* Spec table */
+.spec-table td:first-child {
+  font-weight: 600;
+  color: var(--text-secondary);
+  width: 160px;
+  white-space: nowrap;
+}
+
+/* Syscall table compact */
+.syscall-table td:first-child {
+  text-align: center;
+  font-family: var(--font-mono);
+  width: 40px;
+}
+
+/* ========== DIAGRAM COMPONENTS ========== */
+
+.diagram-container {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 24px;
+  margin: 20px 0;
+  overflow-x: auto;
+}
+
+/* Architecture stacked layers */
+.arch-layer {
+  border-radius: 8px;
+  padding: 12px 16px;
+  margin: 0;
+  position: relative;
+}
+
+.arch-layer + .arch-layer {
+  margin-top: 24px;
+}
+
+.arch-layer::after {
+  content: '';
+  position: absolute;
+  bottom: -16px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 8px solid transparent;
+  border-right: 8px solid transparent;
+}
+
+.arch-layer:last-child::after {
+  display: none;
+}
+
+.arch-layer-userspace {
+  background: linear-gradient(135deg, #1a4a2a 0%, #0d2e1a 100%);
+  border: 2px solid #44cc44;
+}
+.arch-layer-userspace::after {
+  border-top: 10px solid #44cc44;
+}
+
+.arch-layer-kernel {
+  background: linear-gradient(135deg, #1a3a6a 0%, #0e1e3e 100%);
+  border: 2px solid #4488ff;
+}
+.arch-layer-kernel::after {
+  border-top: 10px solid #4488ff;
+}
+
+.arch-layer-drivers {
+  background: linear-gradient(135deg, #4a3a10 0%, #2e2208 100%);
+  border: 2px solid #ddaa00;
+}
+.arch-layer-drivers::after {
+  border-top: 10px solid #ddaa00;
+}
+
+.arch-layer-arch {
+  background: linear-gradient(135deg, #4a1a1a 0%, #2e0e0e 100%);
+  border: 2px solid #cc6666;
+}
+.arch-layer-arch::after {
+  border-top: 10px solid #cc6666;
+}
+
+.arch-layer-hardware {
+  background: linear-gradient(135deg, #2a2a3a 0%, #1a1a2a 100%);
+  border: 2px solid #6c6c8a;
+}
+
+.arch-layer-title {
+  font-size: 0.85em;
+  font-weight: 700;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.arch-layer-userspace .arch-layer-title { color: #44cc44; }
+.arch-layer-kernel .arch-layer-title { color: #4488ff; }
+.arch-layer-drivers .arch-layer-title { color: #ddaa00; }
+.arch-layer-arch .arch-layer-title { color: #cc6666; }
+.arch-layer-hardware .arch-layer-title { color: #8c8caa; }
+
+/* Subsystem grid within layers */
+.arch-subsystems {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.arch-subsystem {
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-size: 0.78em;
+  white-space: nowrap;
+}
+
+.arch-layer-userspace .arch-subsystem {
+  background: rgba(68, 204, 68, 0.15);
+  color: #88ee88;
+}
+.arch-layer-kernel .arch-subsystem {
+  background: rgba(68, 136, 255, 0.15);
+  color: #88bbff;
+}
+.arch-layer-drivers .arch-subsystem {
+  background: rgba(221, 170, 0, 0.15);
+  color: #ddcc66;
+}
+.arch-layer-arch .arch-subsystem {
+  background: rgba(204, 102, 102, 0.15);
+  color: #dd9999;
+}
+
+/* Syscall gateway badge */
+.syscall-gateway {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(68, 136, 255, 0.2);
+  border: 1px dashed #4488ff;
+  border-radius: 6px;
+  padding: 6px 12px;
+  font-family: var(--font-mono);
+  font-size: 0.8em;
+  color: #88bbff;
+  margin: 8px 0;
+}
+
+/* Boot Flow Timeline */
+.boot-timeline {
+  position: relative;
+  padding-left: 40px;
+  margin: 20px 0;
+}
+
+.boot-timeline::before {
+  content: '';
+  position: absolute;
+  left: 15px;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--border);
+}
+
+.boot-step {
+  position: relative;
+  margin-bottom: 20px;
+}
+
+.boot-step-dot {
+  position: absolute;
+  left: -33px;
+  top: 6px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 3px solid;
+  background: var(--bg-primary);
+  z-index: 1;
+}
+
+.boot-step-dot-early { border-color: #5a9cff; }
+.boot-step-dot-mid   { border-color: #44cc44; }
+.boot-step-dot-late  { border-color: #ddaa00; }
+.boot-step-dot-final { border-color: #cc6666; }
+.boot-step-dot-user  { border-color: #88ee88; }
+
+.boot-step-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px 16px;
+}
+
+.boot-step-card h4 {
+  margin: 0 0 6px 0;
+  font-size: 0.95em;
+}
+
+.boot-step-card p {
+  margin: 0;
+  font-size: 0.85em;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.boot-step-card .code-inline {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+  color: var(--accent-green);
+  background: rgba(68, 204, 68, 0.1);
+  padding: 1px 4px;
+  border-radius: 3px;
+}
+
+/* Step arrow */
+.boot-step-arrow {
+  position: absolute;
+  left: -27px;
+  top: 22px;
+  font-size: 0.7em;
+  color: var(--text-muted);
+  z-index: 0;
+}
+
+/* Phase labels */
+.boot-phase {
+  position: absolute;
+  left: -40px;
+  top: 0;
+  font-size: 0.7em;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  writing-mode: vertical-lr;
+  padding: 4px 2px;
+}
+
+@media (max-width: 600px) {
+  .boot-timeline { padding-left: 30px; }
+  .boot-step-dot { left: -23px; width: 12px; height: 12px; }
+  .boot-phase { display: none; }
+}
